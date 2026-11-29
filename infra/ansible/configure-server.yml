@@ -1,0 +1,38 @@
+---
+- hosts: app
+  become: true
+  gather_facts: false
+  name: Configure the Terraform server
+  tasks:
+    - name: Wait for the server to be reachable
+      wait_for_connection:
+        timeout: 300
+
+    - name: Ping the server
+      ping:
+
+    - name: Wait for first boot setup to finish
+      command: cloud-init status --wait
+      changed_when: false
+      failed_when: false
+
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Start and enable Docker
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Show Docker version
+      command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Output Docker version
+      debug:
+        msg: "{{ docker_version.stdout }}"
