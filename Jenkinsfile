@@ -38,6 +38,7 @@ pipeline {
         stage('3. Selenium Tests') {
             steps {
                 // serve the build with our nginx.conf and run the selenium tests against it
+                // (uses the server's IP, not localhost, since localhost turns on the MSAL sign-in)
                 sh '''
                     docker rm -f binterest-test || true
                     docker run -d --name binterest-test -p 8081:80 \
@@ -48,7 +49,7 @@ pipeline {
 
                     python3 -m venv .venv
                     .venv/bin/pip install -q -r tests/requirements.txt
-                    BASE_URL=http://localhost:8081 .venv/bin/pytest tests -v --junitxml=selenium-results.xml
+                    BASE_URL=http://$(hostname -I | awk '{print $1}'):8081 .venv/bin/pytest tests -v --junitxml=selenium-results.xml
                 '''
             }
             post {
