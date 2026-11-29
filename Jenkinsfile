@@ -12,6 +12,8 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'mirzahb/web-project'
         IMAGE_TAG    = "v${BUILD_NUMBER}"
+        // public client id (already in the site's js), the app won't load without it
+        VITE_MSAL_CLIENT_ID = '66619e58-2ae8-4228-ba4e-f3962c1d3ca7'
         ANSIBLE_HOST_KEY_CHECKING = 'False'
     }
 
@@ -27,7 +29,7 @@ pipeline {
             steps {
                 // build inside the same node image the Dockerfile uses
                 sh '''
-                    docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+                    docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e VITE_MSAL_CLIENT_ID \
                         -v "$WORKSPACE":/app -w /app node:22-alpine \
                         sh -c "npm ci && npm run build"
                     ls -la dist
@@ -38,7 +40,7 @@ pipeline {
         stage('3. Selenium Tests') {
             steps {
                 // serve the build with our nginx.conf and run the selenium tests against it
-                // (uses the server's IP, not localhost, since localhost turns on the MSAL sign-in)
+                // (uses the server's IP like the real deployment, so sign-in is skipped over http)
                 sh '''
                     docker rm -f binterest-test || true
                     docker run -d --name binterest-test -p 8081:80 \
@@ -66,7 +68,7 @@ pipeline {
                                                   usernameVariable: 'DOCKERHUB_USER',
                                                   passwordVariable: 'DOCKERHUB_TOKEN')]) {
                     sh '''
-                        docker build -t $DOCKER_IMAGE:$IMAGE_TAG -t $DOCKER_IMAGE:latest .
+                        docker build --build-arg VITE_MSAL_CLIENT_ID -t $DOCKER_IMAGE:$IMAGE_TAG -t $DOCKER_IMAGE:latest .
                         echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USER" --password-stdin
                         docker push $DOCKER_IMAGE:$IMAGE_TAG
                         docker push $DOCKER_IMAGE:latest
