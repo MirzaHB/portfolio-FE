@@ -17,6 +17,9 @@ def make_driver() -> webdriver.Chrome:
     if os.environ.get("HEADLESS", "1") != "0":
         options.add_argument("--headless=new")
     options.add_argument("--window-size=1280,900")
+    # needed to run chrome on the jenkins server
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
     return webdriver.Chrome(options=options)
 
 

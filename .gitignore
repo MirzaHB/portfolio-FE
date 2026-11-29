@@ -29,3 +29,13 @@ yarn-error.log*
 __pycache__/
 .pytest_cache/
 .venv/
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# jenkins
+selenium-results.xml
+infra/ansible/app_inventory.ini
