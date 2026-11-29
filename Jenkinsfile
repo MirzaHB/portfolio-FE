@@ -14,6 +14,8 @@ pipeline {
         IMAGE_TAG    = "v${BUILD_NUMBER}"
         // public client id (already in the site's js), the app won't load without it
         VITE_MSAL_CLIENT_ID = '66619e58-2ae8-4228-ba4e-f3962c1d3ca7'
+        // send api calls through nginx's /api proxy (same as the Dockerfile default)
+        VITE_API_BASE_URL = '/api'
         ANSIBLE_HOST_KEY_CHECKING = 'False'
     }
 
@@ -29,7 +31,7 @@ pipeline {
             steps {
                 // build inside the same node image the Dockerfile uses
                 sh '''
-                    docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e VITE_MSAL_CLIENT_ID \
+                    docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e VITE_MSAL_CLIENT_ID -e VITE_API_BASE_URL \
                         -v "$WORKSPACE":/app -w /app node:22-alpine \
                         sh -c "npm ci && npm run build"
                     ls -la dist

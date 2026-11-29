@@ -20,6 +20,8 @@ def make_driver() -> webdriver.Chrome:
     # needed to run chrome on the jenkins server
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    # tell chrome it has a mouse (hover + fine pointer)
+    options.add_argument("--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4")
     return webdriver.Chrome(options=options)
 
 
