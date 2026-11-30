@@ -27,7 +27,7 @@ const Home: React.FC = () => {
             <span className="brand-highlight">
               <TypewriterEffect
                 texts={[
-                  'Hassan Baig DEMO!!!',
+                  'Hassan Baig DEMO 2!!',
                   'A software engineer',
                   'A coffee-addicted, animal loving software nerd'
                 ]}
