@@ -12,9 +12,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'mirzahb/web-project'
         IMAGE_TAG    = "v${BUILD_NUMBER}"
-        // public client id (already in the site's js), the app won't load without it
         VITE_MSAL_CLIENT_ID = '66619e58-2ae8-4228-ba4e-f3962c1d3ca7'
-        // send api calls through nginx's /api proxy (same as the Dockerfile default)
         VITE_API_BASE_URL = '/api'
         ANSIBLE_HOST_KEY_CHECKING = 'False'
     }
