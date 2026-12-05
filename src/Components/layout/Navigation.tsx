@@ -4,6 +4,7 @@ import AuthDropdown from '../auth/AuthDropdown';
 import CatToggle from './CatToggle';
 import { useAuth } from '../../auth/useAuth';
 import { useTheme } from '../../contexts/ThemeContext';
+import { MoonIcon, SunIcon } from '../icons';
 import './Navigation.css';
 
 const Navigation: React.FC = () => {
@@ -46,8 +47,8 @@ const Navigation: React.FC = () => {
   return (
     <nav className="navigation">
       <div className="nav-container">
-        <Link to="/" className="nav-brand">
-          <span className="brand-icon">👨‍💻</span>
+        <Link to="/" className="nav-brand" aria-label="Hassan Baig, home">
+          <span className="brand-text">MHB</span>
         </Link>
 
         <div ref={mobileMenuRef} className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>
@@ -56,7 +57,6 @@ const Navigation: React.FC = () => {
             className={`nav-link ${isActive('/') ? 'active' : ''}`}
             onClick={closeMobileMenu}
           >
-            <span className="nav-icon">👤</span>
             About
           </Link>
 
@@ -65,7 +65,6 @@ const Navigation: React.FC = () => {
             className={`nav-link ${isActive('/photos') ? 'active' : ''}`}
             onClick={closeMobileMenu}
           >
-            <span className="nav-icon">🖼️</span>
             Gallery
           </Link>
 
@@ -74,7 +73,6 @@ const Navigation: React.FC = () => {
             className={`nav-link ${isActive('/blog') ? 'active' : ''}`}
             onClick={closeMobileMenu}
           >
-            <span className="nav-icon">📝</span>
             Blog
           </Link>
 
@@ -84,7 +82,6 @@ const Navigation: React.FC = () => {
               className={`nav-link ${isActive('/photo-upload') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              <span className="nav-icon">📸</span>
               Photos
             </Link>
           )}
@@ -95,7 +92,6 @@ const Navigation: React.FC = () => {
               className={`nav-link ${isActive('/blog-editor') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              <span className="nav-icon">✍️</span>
               Write
             </Link>
           )}
@@ -108,7 +104,7 @@ const Navigation: React.FC = () => {
             title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            <span className="nav-icon">{isDarkMode ? '☀️' : '🌙'}</span>
+            {isDarkMode ? <SunIcon /> : <MoonIcon />}
           </button>
           <CatToggle />
           <AuthDropdown />

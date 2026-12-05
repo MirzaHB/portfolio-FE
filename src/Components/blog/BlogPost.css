@@ -31,7 +31,7 @@
 }
 
 .back-btn {
-  background: #5568d3;
+  background: var(--accent-fill-hover);
   color: white;
   border: none;
   padding: 0.75rem;
@@ -47,9 +47,9 @@
 }
 
 .back-btn:hover {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--accent-fill);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(85, 104, 211, 0.4);
+  box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.4);
 }
 
 .edit-btn {
@@ -104,7 +104,7 @@
 
 .edit-form h3 {
   margin: 0 0 1.5rem 0;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 1.5rem;
 }
 
@@ -115,7 +115,7 @@
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #2c3e50;
+  color: #102f27;
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -134,7 +134,7 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #3498db;
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
 }
 
@@ -179,7 +179,7 @@
 }
 
 .cancel-btn:hover {
-  background: #7f8c8d;
+  background: #6b7a70;
   transform: translateY(-1px);
 }
 
@@ -194,7 +194,7 @@
 .blog-post-title {
   font-size: 2.5rem;
   font-weight: bold;
-  color: #2c3e50;
+  color: #102f27;
   margin-bottom: 1rem;
   line-height: 1.2;
 }
@@ -204,7 +204,7 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  color: #7f8c8d;
+  color: #6b7a70;
   font-size: 0.9rem;
 }
 
@@ -227,7 +227,7 @@
   margin-bottom: 1.5rem;
   padding: 1rem;
   background: #f8f9fa;
-  border-left: 4px solid #3498db;
+  border-left: 4px solid var(--accent);
   border-radius: 0 4px 4px 0;
   line-height: 1.7;
 }
@@ -241,8 +241,8 @@
 /* inline-flex centering: these are links, so the global 44px touch target in
    index.css applies and the text would otherwise sit at the top of the pill */
 .blog-post-tag {
-  background: #ecf0f1;
-  color: #2c3e50;
+  background: #eef2ec;
+  color: #102f27;
   padding: 0.3rem 0.8rem;
   border-radius: 15px;
   font-size: 0.85rem;
@@ -255,18 +255,18 @@
 }
 
 .blog-post-tag:hover {
-  background: rgba(102, 126, 234, 0.15);
-  color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.15);
+  color: var(--accent);
   transform: translateY(-1px);
 }
 
 .blog-post-tag:focus-visible {
-  outline: 2px solid #667eea;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .blog-post-content {
-  color: #2c3e50;
+  color: #102f27;
   font-size: 1.5rem;
   line-height: 1.9;
   font-weight: 500;
@@ -276,50 +276,50 @@
 .markdown-h1 {
   font-size: 2.2rem;
   font-weight: bold;
-  color: #2c3e50;
+  color: #102f27;
   margin: 2.5rem 0 1.5rem 0;
-  border-bottom: 2px solid #ecf0f1;
+  border-bottom: 2px solid #eef2ec;
   padding-bottom: 0.5rem;
 }
 
 .markdown-h2 {
   font-size: 1.8rem;
   font-weight: bold;
-  color: #34495e;
+  color: #2f3d35;
   margin: 2rem 0 1rem 0;
 }
 
 .markdown-h3 {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #34495e;
+  color: #2f3d35;
   margin: 1.8rem 0 1rem 0;
 }
 
 .markdown-h4 {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #34495e;
+  color: #2f3d35;
   margin: 1.5rem 0 0.8rem 0;
 }
 
 .markdown-h5 {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #34495e;
+  color: #2f3d35;
   margin: 1.3rem 0 0.8rem 0;
 }
 
 .markdown-h6 {
   font-size: 1rem;
   font-weight: 600;
-  color: #34495e;
+  color: #2f3d35;
   margin: 1.2rem 0 0.8rem 0;
 }
 
 .markdown-p {
   margin: 1.3rem 0;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 1.5rem;
   line-height: 1.9;
   font-weight: 500;
@@ -340,8 +340,8 @@
 }
 
 .markdown-pre {
-  background: #2c3e50;
-  color: #ecf0f1;
+  background: #102f27;
+  color: #eef2ec;
   padding: 1.5rem;
   border-radius: 6px;
   overflow-x: auto;
@@ -352,7 +352,7 @@
 }
 
 .markdown-blockquote {
-  border-left: 4px solid #3498db;
+  border-left: 4px solid var(--accent);
   background: #f8f9fa;
   padding: 1rem 1.5rem;
   margin: 1.5rem 0;
@@ -372,21 +372,21 @@
 
 .markdown-li {
   margin: 0.6rem 0;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 1.5rem;
   line-height: 1.9;
   font-weight: 500;
 }
 
 .markdown-link {
-  color: #3498db;
+  color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-bottom-color 0.2s ease;
 }
 
 .markdown-link:hover {
-  border-bottom-color: #3498db;
+  border-bottom-color: var(--accent);
 }
 
 .markdown-img {
@@ -412,17 +412,17 @@
 .markdown-td {
   padding: 0.8rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #ecf0f1;
+  border-bottom: 1px solid #eef2ec;
 }
 
 .markdown-th {
   background: #f8f9fa;
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
 }
 
 .markdown-td {
-  color: #34495e;
+  color: #2f3d35;
 }
 
 /* Blog Photos Section */
@@ -463,14 +463,14 @@
 .admin-photo-management {
   margin: 2rem 0;
   padding: 2rem;
-  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.05) 0%, rgb(var(--gold-rgb) / 0.05) 100%);
   border-radius: 12px;
-  border: 2px dashed rgba(102, 126, 234, 0.3);
+  border: 2px dashed rgb(var(--accent-rgb) / 0.3);
 }
 
 .photo-management-title {
   margin: 0 0 1rem 0;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -478,10 +478,10 @@
 .photo-management-info {
   margin: 0 0 1.5rem 0;
   padding: 1rem;
-  background: rgba(102, 126, 234, 0.08);
-  border-left: 3px solid #667eea;
+  background: rgb(var(--accent-rgb) / 0.08);
+  border-left: 3px solid var(--accent);
   border-radius: 4px;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -492,7 +492,7 @@
   border-radius: 3px;
   font-family: 'Courier New', monospace;
   font-size: 0.9em;
-  color: #667eea;
+  color: var(--accent);
 }
 
 .photo-management-grid {
@@ -516,7 +516,7 @@
 
 .photo-number {
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
   font-size: 0.9rem;
 }
 
@@ -559,14 +559,14 @@
 }
 
 .photo-url-input:hover {
-  border-color: #667eea;
+  border-color: var(--accent);
   background: #f0f4ff;
 }
 
 .photo-url-input:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
 }
 
 .photo-actions {
@@ -589,12 +589,12 @@
 }
 
 .replace-photo-btn {
-  background: #3498db;
+  background: var(--accent-fill);
   color: white;
 }
 
 .replace-photo-btn:hover:not(:disabled) {
-  background: #2980b9;
+  background: var(--accent-fill-hover);
   transform: translateY(-1px);
 }
 
@@ -638,7 +638,7 @@
 }
 
 .upload-placeholder:hover {
-  background: rgba(102, 126, 234, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
 }
 
 .upload-icon {
@@ -649,12 +649,12 @@
 .upload-text {
   font-size: 1rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
 }
 
 .upload-hint {
   font-size: 0.8rem;
-  color: #7f8c8d;
+  color: #6b7a70;
 }
 
 /* Responsive design */

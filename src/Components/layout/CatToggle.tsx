@@ -1,4 +1,5 @@
 import React from 'react';
+import { PawIcon } from '../icons';
 import './CatToggle.css';
 
 // oneko.js (public/oneko.js) owns the cat and exposes this control surface on
@@ -42,7 +43,7 @@ const CatToggle: React.FC = () => {
       const { enabled: isOn, viaCat } = (event as CustomEvent).detail;
       setEnabled(isOn);
       if (!isOn && viaCat) {
-        showToast('🐾 Cat sent home. Bring it back with the paw above.');
+        showToast('Cat sent home. Bring it back with the paw above.');
       }
     };
     window.addEventListener('oneko:change', onChange);
@@ -70,7 +71,7 @@ const CatToggle: React.FC = () => {
         aria-label={label}
         aria-pressed={enabled}
       >
-        <span className="nav-icon">{enabled ? '🐈' : '🐾'}</span>
+        <PawIcon />
       </button>
 
       {toast && (

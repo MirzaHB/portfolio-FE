@@ -1,3 +1,22 @@
+/* Palette. Green is the brand colour; gold is reserved for the few things
+   that should catch the eye (active nav item, primary actions). --accent is
+   for text and outlines, --accent-fill for solid backgrounds behind white
+   text, and the -rgb channels feed translucent tints via
+   rgb(var(--accent-rgb) / 0.2). darkTheme.css redefines them. */
+:root {
+  --accent: #185844;
+  --accent-hover: #102f27;
+  --accent-rgb: 24 88 68;
+  --accent-fill: #185844;
+  --accent-fill-hover: #102f27;
+  --gold: #d4af37;
+  --gold-text: #8a7120;
+  --gold-rgb: 212 175 55;
+  --on-gold: #102f27;
+  --ink: #102f27;
+  --ink-muted: #56705f;
+}
+
 /* Mobile-first responsive CSS reset */
 * {
   box-sizing: border-box;
@@ -7,7 +26,7 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
-  background: #f5f7fa;
+  background: #f2ebdd;
   min-height: 100%;
 }
 
@@ -29,10 +48,10 @@ body {
      the strength. */
   background:
     url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%204%200%200%200%20-1.9'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'%20opacity='0.1'/%3E%3C/svg%3E") 0 0 / 200px 200px,
-    radial-gradient(55vw 45vh at 8% 5%, rgba(102, 126, 234, 0.28), transparent 70%) fixed,
-    radial-gradient(45vw 50vh at 95% 35%, rgba(118, 75, 162, 0.2), transparent 70%) fixed,
-    radial-gradient(55vw 45vh at 25% 100%, rgba(56, 189, 248, 0.16), transparent 70%) fixed,
-    linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    radial-gradient(55vw 45vh at 8% 5%, rgb(var(--accent-rgb) / 0.28), transparent 70%) fixed,
+    radial-gradient(45vw 50vh at 95% 35%, rgb(var(--gold-rgb) / 0.2), transparent 70%) fixed,
+    radial-gradient(55vw 45vh at 25% 100%, rgb(var(--accent-rgb) / 0.16), transparent 70%) fixed,
+    linear-gradient(135deg, #f2ebdd 0%, #e5dbc4 100%);
   min-height: 100vh;
 }
 
@@ -98,7 +117,7 @@ code {
   transform: translate(-50%, -100%);
   padding: 0.3rem 0.6rem;
   border-radius: 10px;
-  background: rgba(45, 55, 72, 0.92);
+  background: rgba(16, 47, 39, 0.92);
   color: #fff;
   font-size: 0.72rem;
   white-space: nowrap;

@@ -1,28 +1,39 @@
 /* Dark Theme Variables */
 .dark-theme {
-  --bg-primary: #1a202c;
-  --bg-secondary: #2d3748;
-  --bg-accent: rgba(45, 55, 72, 0.8);
-  --text-primary: #f7fafc;
-  --text-secondary: #e2e8f0;
-  --text-muted: #a0aec0;
-  --border-color: rgba(102, 126, 234, 0.3);
+  --accent: #a3bca9;
+  --accent-hover: #bfd1c3;
+  --accent-rgb: 120 148 127;
+  --accent-fill: #185844;
+  --accent-fill-hover: #1f6b53;
+  --gold: #d4af37;
+  --gold-text: #d4af37;
+  --gold-rgb: 212 175 55;
+  --on-gold: #102f27;
+  --ink: #f2ebdd;
+  --ink-muted: #a9b8ad;
+  --bg-primary: #0b231d;
+  --bg-secondary: #102f27;
+  --bg-accent: rgba(24, 66, 54, 0.8);
+  --text-primary: #f2ebdd;
+  --text-secondary: #e4ddcd;
+  --text-muted: #a9b8ad;
+  --border-color: rgb(var(--accent-rgb) / 0.3);
   --shadow-color: rgba(0, 0, 0, 0.4);
 }
 
 /* Global dark theme styles */
 .dark-theme {
-  background: #1a202c;
+  background: #0b231d;
 }
 
 .dark-theme body {
   /* Same layers as the light body in index.css, with light grain specks. */
   background:
     url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='n'%20x='0'%20y='0'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%201%200%200%200%200%201%200%200%200%200%201%204%200%200%200%20-1.9'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url%28%23n%29'%20opacity='0.09'/%3E%3C/svg%3E") 0 0 / 200px 200px,
-    radial-gradient(55vw 45vh at 8% 5%, rgba(102, 126, 234, 0.22), transparent 70%) fixed,
-    radial-gradient(45vw 50vh at 95% 35%, rgba(139, 92, 246, 0.16), transparent 70%) fixed,
-    radial-gradient(55vw 45vh at 25% 100%, rgba(56, 189, 248, 0.1), transparent 70%) fixed,
-    linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    radial-gradient(55vw 45vh at 8% 5%, rgb(var(--accent-rgb) / 0.22), transparent 70%) fixed,
+    radial-gradient(45vw 50vh at 95% 35%, rgb(var(--gold-rgb) / 0.16), transparent 70%) fixed,
+    radial-gradient(55vw 45vh at 25% 100%, rgb(var(--accent-rgb) / 0.1), transparent 70%) fixed,
+    linear-gradient(160deg, #102f27 0%, #0c251f 55%, #081a16 100%);
   color: var(--text-primary);
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -48,63 +59,16 @@
   background: transparent;
 }
 
-/* Navigation dark styles */
+/* Navigation dark styles. The nav itself reads --ink, --ink-muted and
+   --accent, which this theme already redefines; only the bar needs help. */
 .dark-theme .navigation {
-  background: rgba(45, 55, 72, 0.95);
-  border-bottom-color: var(--border-color);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-
-.dark-theme .nav-brand {
-  color: var(--text-primary);
-}
-
-.dark-theme .nav-brand:hover {
-  color: #667eea;
-}
-
-.dark-theme .nav-link {
-  color: var(--text-secondary);
-}
-
-.dark-theme .nav-link:hover {
-  color: #667eea;
-}
-
-.dark-theme .nav-link.active {
-  color: #667eea;
-}
-
-.dark-theme .theme-toggle-nav {
-  background: rgba(102, 126, 234, 0.2);
-  color: var(--text-primary);
-}
-
-.dark-theme .theme-toggle-nav:hover {
-  background: rgba(102, 126, 234, 0.3);
+  background: rgba(14, 42, 35, 0.85);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* Auth dark styles */
 /* Account button and menu */
-.dark-theme .auth-button {
-  border-color: var(--border-color);
-}
-
-.dark-theme .auth-button:hover {
-  border-color: #667eea;
-  background: rgba(102, 126, 234, 0.2);
-}
-
-.dark-theme .auth-button.authenticated {
-  border-color: #48bb78;
-  background: rgba(72, 187, 120, 0.15);
-}
-
-.dark-theme .auth-button.authenticated:hover {
-  border-color: #48bb78;
-  background: rgba(72, 187, 120, 0.25);
-}
-
 .dark-theme .dropdown-menu {
   background: var(--bg-secondary);
   border-color: var(--border-color);
@@ -136,7 +100,7 @@
 }
 
 .dark-theme .dropdown-item:hover {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
 }
 
 .dark-theme .logout-button:hover {
@@ -146,7 +110,7 @@
 
 /* Access-denied cards on admin routes */
 .dark-theme .access-card {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 8px 32px var(--shadow-color);
 }
@@ -160,7 +124,7 @@
 }
 
 .dark-theme .access-hint {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   color: var(--text-secondary);
 }
 
@@ -178,14 +142,14 @@
 }
 
 .dark-theme .action-button.secondary {
-  background: rgba(45, 55, 72, 0.9);
-  color: #667eea;
+  background: rgba(24, 66, 54, 0.9);
+  color: var(--accent);
   border-color: var(--border-color);
 }
 
 .dark-theme .action-button.secondary:hover {
-  background: rgba(102, 126, 234, 0.2);
-  border-color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.2);
+  border-color: var(--accent);
 }
 
 /* Profile picture dark styles */
@@ -193,23 +157,32 @@
   width: 380px !important;
   height: 380px !important;
   border-width: 6px;
-  border-color: rgba(102, 126, 234, 0.4);
+  border-color: rgb(var(--gold-rgb) / 0.6);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
+/* Sage frame at rest; it turns gold on hover. */
+.dark-theme .profile-picture-desktop {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+}
+
+.dark-theme .profile-picture-desktop:hover {
+  border-color: rgb(var(--gold-rgb) / 0.6);
+}
+
 .dark-theme .profile-picture-mobile .profile-img {
-  border-color: rgba(102, 126, 234, 0.4);
+  border-color: rgb(var(--accent-rgb) / 0.5);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
 .dark-theme .profile-picture-desktop .profile-img:hover {
-  box-shadow: 0 25px 80px rgba(102, 126, 234, 0.5);
-  border-color: rgba(102, 126, 234, 0.6);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  border-color: rgb(var(--gold-rgb) / 0.85);
 }
 
 /* About section dark styles */
 .dark-theme .about-section {
-  background: linear-gradient(135deg, rgba(45, 55, 72, 0.3) 0%, rgba(26, 32, 44, 0.3) 100%);
+  background: linear-gradient(135deg, rgba(24, 66, 54, 0.3) 0%, rgba(8, 26, 21, 0.3) 100%);
 }
 
 .dark-theme .section-header h2 {
@@ -217,14 +190,14 @@
 }
 
 .dark-theme .about-card {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .about-card:hover {
-  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
-  border-color: rgba(102, 126, 234, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border-color: rgb(var(--gold-rgb) / 0.6);
 }
 
 .dark-theme .card-title {
@@ -238,23 +211,23 @@
 /* Experience section dark styles */
 .dark-theme .timeline-dot {
   border-color: var(--bg-primary);
-  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 0 0 4px rgb(var(--gold-rgb) / 0.3);
 }
 
 .dark-theme .timeline-content {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .timeline-content:hover {
-  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
-  border-color: rgba(102, 126, 234, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border-color: rgb(var(--gold-rgb) / 0.6);
 }
 
 .dark-theme .timeline-date {
-  color: #667eea;
-  background: rgba(102, 126, 234, 0.2);
+  color: var(--gold-text);
+  background: rgb(var(--gold-rgb) / 0.16);
 }
 
 .dark-theme .timeline-title {
@@ -262,7 +235,7 @@
 }
 
 .dark-theme .timeline-company {
-  color: #667eea;
+  color: var(--accent);
 }
 
 .dark-theme .timeline-description {
@@ -270,14 +243,14 @@
 }
 
 .dark-theme .timeline-tag {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   color: var(--text-secondary);
-  border-color: rgba(102, 126, 234, 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.3);
 }
 
 .dark-theme .timeline-tag:hover {
-  background: rgba(102, 126, 234, 0.3);
-  border-color: rgba(102, 126, 234, 0.5);
+  background: rgb(var(--accent-rgb) / 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.5);
 }
 
 /* Connect section dark styles */
@@ -290,14 +263,14 @@
 }
 
 .dark-theme .social-card {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .social-card:hover {
-  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
-  border-color: rgba(102, 126, 234, 0.5);
+  box-shadow: 0 20px 50px rgb(var(--accent-rgb) / 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.5);
 }
 
 .dark-theme .social-name {
@@ -331,7 +304,7 @@
 }
 
 .dark-theme .photo-item:hover {
-  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 8px 30px rgb(var(--accent-rgb) / 0.3);
 }
 
 .dark-theme .loading-card {
@@ -360,12 +333,12 @@
 
 .dark-theme .photo-modal-sidebar h3 {
   color: var(--text-primary);
-  border-bottom-color: #667eea;
+  border-bottom-color: var(--accent);
 }
 
 .dark-theme .photo-modal-description p {
   color: var(--text-secondary);
-  background: rgba(102, 126, 234, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
@@ -401,8 +374,8 @@
 /* PhotoModal caption editor. The textarea's light-mode text colour is the
    dark modal's background colour, so typed text was invisible. */
 .dark-theme .photo-modal-description-input {
-  background: rgba(26, 32, 44, 0.6);
-  border-color: rgba(102, 126, 234, 0.45);
+  background: rgba(8, 26, 21, 0.6);
+  border-color: rgb(var(--accent-rgb) / 0.45);
   color: var(--text-primary);
 }
 
@@ -427,18 +400,8 @@
   color: #fc8181;
 }
 
-/* Cat toggle dark styles */
-/* A greyed paw at light-mode opacity all but vanishes on the dark nav, and the
-   "off" state is exactly when the button has to stay findable. */
-.dark-theme .cat-toggle.off .nav-icon {
-  opacity: 0.9;
-  /* The paw glyph is near-black, so greying it alone leaves it invisible here.
-     Brightness lifts it to a light grey paw that reads against the dark nav. */
-  filter: grayscale(1) brightness(2.4);
-}
-
 .dark-theme .cat-toast {
-  background: rgba(45, 55, 72, 0.95);
+  background: rgba(24, 66, 54, 0.95);
   border-color: var(--border-color);
   color: var(--text-primary);
 }
@@ -450,7 +413,7 @@
 
 /* Music player dark styles */
 .dark-theme .music-player {
-  background: rgba(45, 55, 72, 0.95);
+  background: rgba(24, 66, 54, 0.95);
   border-color: var(--border-color);
 }
 
@@ -465,11 +428,11 @@
 }
 
 .dark-theme .music-btn.secondary {
-  background: rgba(102, 126, 234, 0.25);
+  background: rgb(var(--accent-rgb) / 0.25);
 }
 
 .dark-theme .music-btn.secondary:hover {
-  background: rgba(102, 126, 234, 0.4);
+  background: rgb(var(--accent-rgb) / 0.4);
 }
 
 .dark-theme .music-close-btn {
@@ -477,8 +440,8 @@
 }
 
 .dark-theme .music-close-btn:hover {
-  background: rgba(102, 126, 234, 0.2);
-  color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.2);
+  color: var(--accent);
 }
 
 /* Typewriter dark styles */
@@ -519,13 +482,13 @@
 }
 
 .dark-theme .clear-filter-btn {
-  background: rgba(102, 126, 234, 0.2);
-  color: #8fa3f5;
-  border-color: rgba(102, 126, 234, 0.35);
+  background: rgb(var(--accent-rgb) / 0.2);
+  color: var(--accent);
+  border-color: rgb(var(--accent-rgb) / 0.35);
 }
 
 .dark-theme .clear-filter-btn:hover {
-  background: rgba(102, 126, 234, 0.3);
+  background: rgb(var(--accent-rgb) / 0.3);
 }
 
 .dark-theme .posts-empty {
@@ -533,14 +496,14 @@
 }
 
 .dark-theme .blog-post {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .blog-post:hover {
-  background: rgba(45, 55, 72, 0.95);
-  box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+  background: rgba(24, 66, 54, 0.95);
+  box-shadow: 0 15px 40px rgb(var(--accent-rgb) / 0.3);
 }
 
 .dark-theme .post-meta {
@@ -556,19 +519,19 @@
 }
 
 .dark-theme .post-tag-small {
-  background: rgba(102, 126, 234, 0.2);
-  color: #8fa3f5;
-  border-color: rgba(102, 126, 234, 0.3);
+  background: rgb(var(--accent-rgb) / 0.2);
+  color: var(--accent);
+  border-color: rgb(var(--accent-rgb) / 0.3);
 }
 
 .dark-theme .post-tag-small:hover {
-  background: rgba(102, 126, 234, 0.35);
-  border-color: rgba(102, 126, 234, 0.55);
+  background: rgb(var(--accent-rgb) / 0.35);
+  border-color: rgb(var(--accent-rgb) / 0.55);
 }
 
 .dark-theme .post-tag-small.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+  background: var(--gold);
+  color: var(--on-gold);
   border-color: transparent;
 }
 
@@ -590,23 +553,23 @@
 }
 
 .dark-theme .blog-post-summary {
-  background: rgba(45, 55, 72, 0.8);
-  color: #cbd5e0;
-  border-left-color: #667eea;
+  background: rgba(24, 66, 54, 0.8);
+  color: #cdd6cf;
+  border-left-color: var(--accent);
 }
 
 .dark-theme .blog-post-tag {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   color: var(--text-secondary);
 }
 
 .dark-theme .blog-post-tag:hover {
-  background: rgba(102, 126, 234, 0.35);
+  background: rgb(var(--accent-rgb) / 0.35);
   color: var(--text-primary);
 }
 
 .dark-theme .blog-post-content {
-  color: #cbd5e0;
+  color: #cdd6cf;
 }
 
 .dark-theme .blog-post-content h1,
@@ -615,13 +578,13 @@
 .dark-theme .blog-post-content h4,
 .dark-theme .blog-post-content h5,
 .dark-theme .blog-post-content h6 {
-  color: #e2e8f0;
+  color: #e3e9e4;
 }
 
 .dark-theme .blog-post-content p,
 .dark-theme .blog-post-content li,
 .dark-theme .blog-post-content div {
-  color: #cbd5e0;
+  color: #cdd6cf;
 }
 
 .dark-theme .blog-post-content strong,
@@ -630,41 +593,41 @@
 }
 
 .dark-theme .blog-post-content a {
-  color: #667eea;
+  color: var(--accent);
 }
 
 .dark-theme .blog-post-content a:hover {
-  color: #764ba2;
+  color: var(--accent-hover);
 }
 
 .dark-theme .blog-post-content blockquote {
-  background: rgba(102, 126, 234, 0.1);
-  border-left-color: #667eea;
-  color: #cbd5e0;
+  background: rgb(var(--accent-rgb) / 0.1);
+  border-left-color: var(--accent);
+  color: #cdd6cf;
 }
 
 .dark-theme .blog-post-content code {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
   color: var(--text-primary);
 }
 
 .dark-theme .blog-post-content pre {
   background: var(--bg-primary);
-  color: #cbd5e0;
+  color: #cdd6cf;
 }
 
 .dark-theme .back-btn {
-  background: #667eea;
+  background: var(--accent-fill);
   color: white;
 }
 
 .dark-theme .back-btn:hover {
-  background: #764ba2;
+  background: var(--accent-fill-hover);
 }
 
 /* Markdown tables */
 .dark-theme .markdown-table {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   box-shadow: 0 2px 4px var(--shadow-color);
 }
 
@@ -674,12 +637,12 @@
 }
 
 .dark-theme .markdown-th {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   color: var(--text-primary);
 }
 
 .dark-theme .markdown-td {
-  color: #cbd5e0;
+  color: #cdd6cf;
 }
 
 .dark-theme .markdown-h1 {
@@ -688,7 +651,7 @@
 
 /* BlogPost admin: metadata/content edit forms */
 .dark-theme .edit-form-container {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
 }
 
@@ -700,13 +663,13 @@
    this container */
 .dark-theme .edit-form-container .form-group input,
 .dark-theme .edit-form-container .form-group textarea {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
 }
 
 /* BlogPost admin: photo management */
 .dark-theme .admin-photo-management {
-  background: rgba(102, 126, 234, 0.08);
-  border-color: rgba(102, 126, 234, 0.4);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border-color: rgb(var(--accent-rgb) / 0.4);
 }
 
 .dark-theme .photo-management-title {
@@ -714,13 +677,13 @@
 }
 
 .dark-theme .photo-management-info {
-  background: rgba(102, 126, 234, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
   color: var(--text-secondary);
 }
 
 .dark-theme .photo-management-info code {
   background: rgba(0, 0, 0, 0.3);
-  color: #a3bffa;
+  color: var(--accent);
 }
 
 .dark-theme .photo-management-item {
@@ -730,7 +693,7 @@
 
 .dark-theme .photo-management-header,
 .dark-theme .photo-url-container {
-  background: rgba(26, 32, 44, 0.6);
+  background: rgba(8, 26, 21, 0.6);
   border-color: var(--border-color);
 }
 
@@ -749,7 +712,7 @@
 }
 
 .dark-theme .photo-url-input:hover {
-  background: rgba(102, 126, 234, 0.15);
+  background: rgb(var(--accent-rgb) / 0.15);
 }
 
 .dark-theme .photo-actions {
@@ -757,16 +720,16 @@
 }
 
 .dark-theme .admin-photo-management .upload-placeholder {
-  background: rgba(26, 32, 44, 0.6);
+  background: rgba(8, 26, 21, 0.6);
 }
 
 .dark-theme .admin-photo-management .upload-placeholder:hover {
-  background: rgba(102, 126, 234, 0.2);
+  background: rgb(var(--accent-rgb) / 0.2);
 }
 
 /* PhotoUpload dark styles */
 .dark-theme .photo-upload {
-  background: rgba(45, 55, 72, 0.95);
+  background: rgba(24, 66, 54, 0.95);
   box-shadow: 0 4px 20px var(--shadow-color);
 }
 
@@ -775,13 +738,13 @@
 }
 
 .dark-theme .file-input-label {
-  background: rgba(102, 126, 234, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   border-color: var(--border-color);
 }
 
 .dark-theme .file-input-label:hover:not(.disabled) {
-  background: rgba(102, 126, 234, 0.2);
-  border-color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.2);
+  border-color: var(--accent);
 }
 
 .dark-theme .upload-text {
@@ -793,7 +756,7 @@
 }
 
 .dark-theme .preview-container {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   border-color: var(--border-color);
 }
 
@@ -827,7 +790,7 @@
 }
 
 .dark-theme .upload-description-input {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   border-color: var(--border-color);
   color: var(--text-primary);
 }
@@ -837,7 +800,7 @@
 }
 
 .dark-theme .upload-description-input:focus {
-  border-color: #667eea;
+  border-color: var(--accent);
 }
 
 /* BlogUpload dark styles */
@@ -850,23 +813,23 @@
 }
 
 .dark-theme .upload-form {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .file-upload-area {
-  background: rgba(102, 126, 234, 0.1);
+  background: rgb(var(--accent-rgb) / 0.1);
   border-color: var(--border-color);
 }
 
 .dark-theme .file-upload-area:hover {
-  background: rgba(102, 126, 234, 0.2);
-  border-color: rgba(102, 126, 234, 0.5);
+  background: rgb(var(--accent-rgb) / 0.2);
+  border-color: rgb(var(--accent-rgb) / 0.5);
 }
 
 .dark-theme .file-selected {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   border-color: var(--border-color);
 }
 
@@ -886,7 +849,7 @@
 
 .dark-theme .form-input,
 .dark-theme .form-textarea {
-  background: rgba(26, 32, 44, 0.8);
+  background: rgba(8, 26, 21, 0.8);
   border-color: var(--border-color);
   color: var(--text-primary);
 }
@@ -898,8 +861,8 @@
 
 .dark-theme .form-input:focus,
 .dark-theme .form-textarea:focus {
-  background: rgba(26, 32, 44, 0.9);
-  border-color: #667eea;
+  background: rgba(8, 26, 21, 0.9);
+  border-color: var(--accent);
 }
 
 .dark-theme .upload-error {
@@ -949,7 +912,7 @@
 
 .dark-theme .form-group input,
 .dark-theme .form-group textarea {
-  background: rgba(45, 55, 72, 0.9);
+  background: rgba(24, 66, 54, 0.9);
   border-color: var(--border-color);
   color: var(--text-primary);
 }
@@ -961,8 +924,8 @@
 
 .dark-theme .form-group input:focus,
 .dark-theme .form-group textarea:focus {
-  background: rgba(26, 32, 44, 0.9);
-  border-color: #667eea;
+  background: rgba(8, 26, 21, 0.9);
+  border-color: var(--accent);
 }
 
 .dark-theme .char-count {
@@ -982,27 +945,27 @@
 }
 
 .dark-theme .btn-secondary {
-  background: rgba(45, 55, 72, 0.9);
+  background: rgba(24, 66, 54, 0.9);
   color: var(--text-muted);
   border-color: var(--border-color);
 }
 
 .dark-theme .btn-secondary:hover:not(:disabled) {
-  background: rgba(102, 126, 234, 0.2);
-  border-color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.2);
+  border-color: var(--accent);
   color: var(--text-secondary);
 }
 
 /* BlogEditor / BlogUpload photo slots (scoped: .photo-placeholder is also a
    gallery class) */
 .dark-theme .photo-upload-item .photo-placeholder {
-  background: rgba(26, 32, 44, 0.6);
+  background: rgba(8, 26, 21, 0.6);
   border-color: var(--border-color);
 }
 
 .dark-theme .photo-upload-item .photo-placeholder:hover {
-  background: rgba(102, 126, 234, 0.15);
-  border-color: #667eea;
+  background: rgb(var(--accent-rgb) / 0.15);
+  border-color: var(--accent);
 }
 
 .dark-theme .photo-upload-item .photo-text {
@@ -1036,23 +999,25 @@
   }
 
   .dark-theme .nav-actions {
-    background: rgba(45, 55, 72, 0.95);
+    background: rgba(14, 42, 35, 0.92);
+    border-color: rgba(255, 255, 255, 0.06);
   }
 
   .dark-theme .nav-menu {
-    background: rgba(45, 55, 72, 0.98);
+    background: rgba(14, 42, 35, 0.98);
+    border-color: rgba(255, 255, 255, 0.06);
   }
 }
 /* Projects */
 .dark-theme .project-card {
-  background: rgba(45, 55, 72, 0.8);
+  background: rgba(24, 66, 54, 0.8);
   border-color: var(--border-color);
   box-shadow: 0 10px 30px var(--shadow-color);
 }
 
 .dark-theme .project-card:hover {
-  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
-  border-color: rgba(102, 126, 234, 0.5);
+  box-shadow: 0 20px 50px rgb(var(--accent-rgb) / 0.3);
+  border-color: rgb(var(--accent-rgb) / 0.5);
 }
 
 .dark-theme .project-title {
@@ -1066,12 +1031,12 @@
 .dark-theme .project-timeframe,
 .dark-theme .project-tech-item,
 .dark-theme .project-link {
-  color: #a3bffa;
+  color: var(--accent);
 }
 
 .dark-theme .project-tech-item {
-  background: rgba(102, 126, 234, 0.18);
-  border-color: rgba(102, 126, 234, 0.35);
+  background: rgb(var(--accent-rgb) / 0.18);
+  border-color: rgb(var(--accent-rgb) / 0.35);
 }
 
 .dark-theme .project-link.primary {

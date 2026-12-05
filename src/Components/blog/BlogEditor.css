@@ -16,7 +16,7 @@
 .editor-title {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: #102f27;
   margin-bottom: 10px;
 }
 
@@ -70,7 +70,7 @@
 
 .form-group label {
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
   margin-bottom: 8px;
   font-size: 0.95rem;
 }
@@ -90,8 +90,8 @@
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
 }
 
 .form-group textarea {
@@ -139,7 +139,7 @@
 
 .formatting-hint {
   font-size: 0.85rem;
-  color: #667eea;
+  color: var(--accent);
   font-style: italic;
 }
 
@@ -168,14 +168,14 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--accent-fill);
   color: white;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 15px rgb(var(--accent-rgb) / 0.3);
 }
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgb(var(--accent-rgb) / 0.4);
 }
 
 .btn-secondary {
@@ -242,8 +242,8 @@
 }
 
 .photo-placeholder:hover {
-  border-color: #667eea;
-  background: rgba(102, 126, 234, 0.05);
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.05);
 }
 
 .photo-icon {
@@ -254,7 +254,7 @@
 .photo-text {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
 }
 
 .photo-hint {

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../../auth/useAuth';
 import { loginRequest, logoutRequest } from '../../auth/auth-config';
+import { SignInIcon, SignOutIcon, UserIcon } from '../icons';
 import './AuthDropdown.css';
 
 const AuthDropdown: React.FC = () => {
@@ -43,17 +44,18 @@ const AuthDropdown: React.FC = () => {
       <button
         className={`auth-button ${isAuthenticated ? 'authenticated' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        title={isAuthenticated ? 'Account menu' : 'Login'}
+        title={isAuthenticated ? 'Account menu' : 'Sign in'}
+        aria-label={isAuthenticated ? 'Account menu' : 'Sign in'}
       >
         {isAuthenticated ? (
           <div className="user-avatar">
             {profilePhotoUrl
               ? <img src={profilePhotoUrl} alt="Profile" className="avatar-img" />
-              : <span className="avatar-icon">👤</span>
+              : <UserIcon className="avatar-icon" />
             }
           </div>
         ) : (
-          <span className="login-icon">🔐</span>
+          <UserIcon className="login-icon" />
         )}
       </button>
 
@@ -70,7 +72,7 @@ const AuthDropdown: React.FC = () => {
                 className="dropdown-item logout-button"
                 onClick={handleLogout}
               >
-                <span className="item-icon">🚪</span>
+                <SignOutIcon className="item-icon" size={16} />
                 Sign Out
               </button>
             </>
@@ -79,7 +81,7 @@ const AuthDropdown: React.FC = () => {
               className="dropdown-item login-button"
               onClick={handleLogin}
             >
-              <span className="item-icon">🔐</span>
+              <SignInIcon className="item-icon" size={16} />
               Sign In with Microsoft
             </button>
           )}

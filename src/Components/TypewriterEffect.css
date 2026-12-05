@@ -1,7 +1,7 @@
 .typewriter-cursor {
   opacity: 1;
   animation: blink 1s infinite;
-  color: inherit;
+  color: var(--gold);
   font-weight: inherit;
 }
 

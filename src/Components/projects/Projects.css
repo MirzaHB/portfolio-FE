@@ -16,21 +16,18 @@
 .projects-page-title {
   font-size: 3rem;
   font-weight: 800;
-  color: #1a202c;
+  color: #102f27;
   margin: 0 0 0.75rem 0;
   letter-spacing: -0.02em;
 }
 
 .projects-page-title .title-highlight {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent);
 }
 
 .projects-subtitle {
   font-size: 1.15rem;
-  color: #4a5568;
+  color: #47564d;
   margin: 0;
 }
 

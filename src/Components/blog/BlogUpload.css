@@ -13,20 +13,17 @@
 .upload-title {
   font-size: 2.5rem;
   font-weight: 800;
-  color: #2d3748;
+  color: #102f27;
   margin: 0 0 1rem 0;
 }
 
 .title-highlight {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
 }
 
 .upload-subtitle {
   font-size: 1.1rem;
-  color: #4a5568;
+  color: #47564d;
   margin: 0;
   opacity: 0.8;
 }
@@ -50,17 +47,17 @@
 }
 
 .file-upload-area {
-  border: 2px dashed rgba(102, 126, 234, 0.3);
+  border: 2px dashed rgb(var(--accent-rgb) / 0.3);
   border-radius: 16px;
   padding: 3rem;
   text-align: center;
   transition: all 0.3s ease;
-  background: rgba(102, 126, 234, 0.05);
+  background: rgb(var(--accent-rgb) / 0.05);
 }
 
 .file-upload-area:hover {
-  border-color: rgba(102, 126, 234, 0.5);
-  background: rgba(102, 126, 234, 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  background: rgb(var(--accent-rgb) / 0.1);
 }
 
 .file-input {
@@ -82,12 +79,12 @@
 .upload-text {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #2d3748;
+  color: #102f27;
 }
 
 .upload-hint {
   font-size: 0.9rem;
-  color: #718096;
+  color: #6b7a70;
   opacity: 0.8;
 }
 
@@ -98,7 +95,7 @@
   padding: 1rem;
   background: rgba(255, 255, 255, 0.8);
   border-radius: 12px;
-  border: 1px solid rgba(102, 126, 234, 0.2);
+  border: 1px solid rgb(var(--accent-rgb) / 0.2);
 }
 
 .file-icon {
@@ -113,14 +110,14 @@
 .file-name {
   display: block;
   font-weight: 600;
-  color: #2d3748;
+  color: #102f27;
   margin-bottom: 0.25rem;
 }
 
 .file-size {
   display: block;
   font-size: 0.9rem;
-  color: #718096;
+  color: #6b7a70;
 }
 
 .form-grid {
@@ -142,14 +139,14 @@
 
 .form-label {
   font-weight: 600;
-  color: #2d3748;
+  color: #102f27;
   font-size: 0.9rem;
 }
 
 .form-input,
 .form-textarea {
   padding: 0.75rem 1rem;
-  border: 2px solid rgba(102, 126, 234, 0.2);
+  border: 2px solid rgb(var(--accent-rgb) / 0.2);
   border-radius: 10px;
   font-size: 1rem;
   background: rgba(255, 255, 255, 0.8);
@@ -160,9 +157,9 @@
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: var(--accent);
   background: white;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
 }
 
 .form-textarea {
@@ -200,7 +197,7 @@
 
 .upload-button {
   width: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--accent-fill);
   color: white;
   border: none;
   padding: 1rem 2rem;
@@ -218,7 +215,7 @@
 
 .upload-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgb(var(--accent-rgb) / 0.4);
 }
 
 .upload-button:disabled {
@@ -276,16 +273,16 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 2rem 1rem;
-  border: 2px dashed rgba(102, 126, 234, 0.3);
+  border: 2px dashed rgb(var(--accent-rgb) / 0.3);
   border-radius: 12px;
-  background: rgba(102, 126, 234, 0.05);
+  background: rgb(var(--accent-rgb) / 0.05);
   transition: all 0.3s ease;
   min-height: 200px;
 }
 
 .photo-placeholder:hover {
-  border-color: rgba(102, 126, 234, 0.5);
-  background: rgba(102, 126, 234, 0.1);
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  background: rgb(var(--accent-rgb) / 0.1);
 }
 
 .photo-icon {
@@ -296,12 +293,12 @@
 .photo-text {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #2d3748;
+  color: #102f27;
 }
 
 .photo-hint {
   font-size: 0.75rem;
-  color: #718096;
+  color: #6b7a70;
   opacity: 0.8;
 }
 
@@ -312,8 +309,8 @@
   min-height: 200px;
   border-radius: 12px;
   overflow: hidden;
-  border: 2px solid rgba(102, 126, 234, 0.3);
-  background: rgba(102, 126, 234, 0.05);
+  border: 2px solid rgb(var(--accent-rgb) / 0.3);
+  background: rgb(var(--accent-rgb) / 0.05);
 }
 
 .photo-preview img {

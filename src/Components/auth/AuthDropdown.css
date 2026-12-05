@@ -3,34 +3,25 @@
   display: inline-block;
 }
 
+/* Same shape as the theme and cat buttons beside it. */
 .auth-button {
-  background: none;
-  border: 2px solid #e0e0e0;
+  background: transparent;
+  border: none;
   border-radius: 50%;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  font-size: 1.2rem;
+  color: var(--ink-muted);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .auth-button:hover {
-  border-color: #667eea;
-  background: #f8f9fa;
-  transform: translateY(-1px);
-}
-
-.auth-button.authenticated {
-  border-color: #28a745;
-  background: #f8fff9;
-}
-
-.auth-button.authenticated:hover {
-  border-color: #28a745;
-  background: #e8f5e8;
+  background: rgb(var(--accent-rgb) / 0.1);
+  color: var(--accent);
 }
 
 .user-avatar {
@@ -39,19 +30,22 @@
   justify-content: center;
 }
 
-.avatar-icon {
-  font-size: 1.2rem;
+/* Signed in: a thin gold ring marks the account button as "you". */
+.auth-button.authenticated .user-avatar {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--gold);
 }
 
 .avatar-img {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
+  display: block;
 }
 
-.login-icon {
-  font-size: 1.1rem;
+.item-icon {
+  flex-shrink: 0;
 }
 
 .dropdown-menu {
@@ -98,7 +92,7 @@
 
 .user-name {
   font-weight: 600;
-  color: #2c3e50;
+  color: #102f27;
   margin-bottom: 4px;
   font-size: 0.95rem;
 }
@@ -126,6 +120,7 @@
 
 .dropdown-item {
   width: 100%;
+  font-family: inherit;
   padding: 12px 16px;
   border: none;
   background: none;
@@ -136,7 +131,7 @@
   gap: 10px;
   font-size: 0.9rem;
   transition: background 0.2s ease;
-  color: #2c3e50;
+  color: #102f27;
 }
 
 .dropdown-item:hover {
@@ -144,16 +139,13 @@
 }
 
 .login-button:hover {
-  background: #e8f4fd;
+  background: rgb(var(--accent-rgb) / 0.08);
+  color: var(--accent);
 }
 
 .logout-button:hover {
   background: #ffeaea;
   color: #e74c3c;
-}
-
-.item-icon {
-  font-size: 1rem;
 }
 
 /* Responsive adjustments */

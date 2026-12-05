@@ -19,8 +19,8 @@ export interface Project {
 // entries, so reordering here is how you re-rank what a recruiter sees.
 export const PROJECTS: Project[] = [
   {
-    id: 'skyeye',
-    title: 'SkyEye',
+    id: 'airnode',
+    title: 'AirNode',
     summary:
       'A live airspace and weather monitor for Alberta. Five .NET microservices move ADS-B aircraft positions over RabbitMQ into a TimescaleDB hypertable, with retry queues, dead-lettering and publisher confirms keeping the pipeline reliable. SignalR pushes those positions to a React map overlaid with Environment Canada weather radar. A detection service flags geofence crossings, rapid descents and emergency squawks, and zones drawn on the map reach the running detector without a restart.',
     tech: [

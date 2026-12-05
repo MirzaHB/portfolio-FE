@@ -120,7 +120,7 @@
 }
 
 .load-more-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: var(--accent-fill);
   color: white;
   border: none;
   padding: 15px 40px;
@@ -129,13 +129,13 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  box-shadow: 0 4px 15px rgb(var(--accent-rgb) / 0.3);
   min-width: 200px;
 }
 
 .load-more-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 25px rgb(var(--accent-rgb) / 0.4);
 }
 
 .load-more-btn:disabled {
@@ -196,7 +196,7 @@
   width: 24px;
   height: 24px;
   border: 2px solid #e0e0e0;
-  border-top: 2px solid #667eea;
+  border-top: 2px solid var(--accent);
   border-radius: 50%;
   animation: photoSpin 0.8s linear infinite;
   margin-bottom: 8px;
@@ -231,7 +231,7 @@
 .photo-error button {
   margin-top: 10px;
   padding: 8px 16px;
-  background: #667eea;
+  background: var(--accent-fill);
   color: white;
   border: none;
   border-radius: 6px;
@@ -241,7 +241,7 @@
 }
 
 .photo-error button:hover {
-  background: #5a67d8;
+  background: var(--accent-hover);
 }
 
 /* Responsive adjustments */
