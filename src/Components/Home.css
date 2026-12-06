@@ -156,7 +156,7 @@
   overflow: hidden;
   border-width: 6px;
   border-style: solid;
-  border-color: rgb(var(--gold-rgb) / 0.6);
+  border-color: rgb(var(--accent-rgb) / 0.5);
   box-shadow: 0 20px 60px rgb(var(--accent-rgb) / 0.3);
   transition: box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
               border-color 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
@@ -174,7 +174,7 @@
 .profile-picture-desktop:hover {
   transform: scale(1.05);
   box-shadow: 0 25px 80px rgb(var(--accent-rgb) / 0.4);
-  border-color: rgb(var(--accent-rgb) / 0.5);
+  border-color: rgb(var(--gold-rgb) / 0.8);
 }
 
 /* Mobile profile picture - hidden on desktop */
@@ -525,7 +525,7 @@
     border-radius: 25px;
     object-fit: cover;
     object-position: center 40%;
-    border: 5px solid rgb(var(--gold-rgb) / 0.6);
+    border: 5px solid rgb(var(--accent-rgb) / 0.5);
     box-shadow: 0 15px 40px rgb(var(--accent-rgb) / 0.3);
   }
 

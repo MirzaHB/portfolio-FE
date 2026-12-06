@@ -1,7 +1,8 @@
-/* The button reuses .theme-toggle-nav for shape and colour; these rules only
-   cover the "cat is away" state and the little nudge that appears with it. */
-.cat-toggle.off svg {
-  opacity: 0.4;
+/* The button reuses .theme-toggle-nav for shape and colour. While the cat is
+   out the paw turns gold, so "away" is just the plain icon rather
+   than a faded one. */
+.cat-toggle:not(.off) {
+  color: var(--gold);
 }
 
 .cat-toggle-wrap {

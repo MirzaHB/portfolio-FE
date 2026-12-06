@@ -5,9 +5,9 @@
   --accent-rgb: 120 148 127;
   --accent-fill: #185844;
   --accent-fill-hover: #1f6b53;
-  --gold: #d4af37;
-  --gold-text: #d4af37;
-  --gold-rgb: 212 175 55;
+  --gold: #f5c542;
+  --gold-text: #f5c542;
+  --gold-rgb: 245 197 66;
   --on-gold: #102f27;
   --ink: #f2ebdd;
   --ink-muted: #a9b8ad;
@@ -161,17 +161,7 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-/* Sage frame at rest; it turns gold on hover. */
-.dark-theme .profile-picture-desktop {
-  border-color: rgb(var(--accent-rgb) / 0.5);
-}
-
-.dark-theme .profile-picture-desktop:hover {
-  border-color: rgb(var(--gold-rgb) / 0.6);
-}
-
 .dark-theme .profile-picture-mobile .profile-img {
-  border-color: rgb(var(--accent-rgb) / 0.5);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
