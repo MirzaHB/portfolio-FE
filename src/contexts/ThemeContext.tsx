@@ -55,14 +55,14 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
       document.documentElement.classList.add('dark-theme');
       localStorage.setItem('theme', 'dark');
       // Update both meta tags to dark color (Safari needs this)
-      if (metaThemeColorLight) metaThemeColorLight.setAttribute('content', '#102f27');
-      if (metaThemeColorDark) metaThemeColorDark.setAttribute('content', '#102f27');
+      if (metaThemeColorLight) metaThemeColorLight.setAttribute('content', '#262624');
+      if (metaThemeColorDark) metaThemeColorDark.setAttribute('content', '#262624');
     } else {
       document.documentElement.classList.remove('dark-theme');
       localStorage.setItem('theme', 'light');
       // Restore proper colors for each meta tag
-      if (metaThemeColorLight) metaThemeColorLight.setAttribute('content', '#f2ebdd');
-      if (metaThemeColorDark) metaThemeColorDark.setAttribute('content', '#102f27');
+      if (metaThemeColorLight) metaThemeColorLight.setAttribute('content', '#f3f4f1');
+      if (metaThemeColorDark) metaThemeColorDark.setAttribute('content', '#262624');
     }
   }, [isDarkMode]);
 

@@ -1,8 +1,8 @@
 .mahoraga-loader {
-  /* Same gold as the wheel in the About Me animation, with a dark bronze
-     outline so it holds its shape on the light theme's pale backgrounds. */
-  --wheel-gold: #d4af37;
-  --wheel-outline: #6b4f12;
+  /* Mahoraga's wheel drawn in ink. The "outline" copy is the page colour,
+     which leaves a thin gap wherever parts cross. */
+  --wheel-gold: var(--text);
+  --wheel-outline: var(--bg);
 
   display: flex;
   flex-direction: column;

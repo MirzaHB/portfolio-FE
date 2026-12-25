@@ -4,20 +4,20 @@ import AuthDropdown from '../auth/AuthDropdown';
 import CatToggle from './CatToggle';
 import { useAuth } from '../../auth/useAuth';
 import { useTheme } from '../../contexts/ThemeContext';
-import { MoonIcon, SunIcon } from '../icons';
+import { ContrastIcon } from '../icons';
 import './Navigation.css';
 
 const Navigation: React.FC = () => {
   const location = useLocation();
-  const { hasCrudRole } = useAuth();
+  const { hasCrudRole, isAuthenticated } = useAuth();
   const { isDarkMode, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const mobileMenuRef = React.useRef<HTMLDivElement>(null);
   const hamburgerRef = React.useRef<HTMLButtonElement>(null);
 
-  const isActive = (path: string) => {
-    return location.pathname === path;
-  };
+  // Sub-pages count too, so a blog post keeps "Blog" marked.
+  const isActive = (path: string) =>
+    location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`));
 
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
@@ -47,8 +47,8 @@ const Navigation: React.FC = () => {
   return (
     <nav className="navigation">
       <div className="nav-container">
-        <Link to="/" className="nav-brand" aria-label="Hassan Baig, home">
-          <span className="brand-text">MHB</span>
+        <Link to="/" className="nav-brand">
+          Hassan Baig
         </Link>
 
         <div ref={mobileMenuRef} className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>
@@ -61,11 +61,19 @@ const Navigation: React.FC = () => {
           </Link>
 
           <Link
+            to="/projects"
+            className={`nav-link ${isActive('/projects') ? 'active' : ''}`}
+            onClick={closeMobileMenu}
+          >
+            Projects
+          </Link>
+
+          <Link
             to="/photos"
             className={`nav-link ${isActive('/photos') ? 'active' : ''}`}
             onClick={closeMobileMenu}
           >
-            Gallery
+            Photos
           </Link>
 
           <Link
@@ -82,7 +90,7 @@ const Navigation: React.FC = () => {
               className={`nav-link ${isActive('/photo-upload') ? 'active' : ''}`}
               onClick={closeMobileMenu}
             >
-              Photos
+              Upload
             </Link>
           )}
 
@@ -104,10 +112,10 @@ const Navigation: React.FC = () => {
             title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {isDarkMode ? <SunIcon /> : <MoonIcon />}
+            <ContrastIcon size={18} />
           </button>
           <CatToggle />
-          <AuthDropdown />
+          {isAuthenticated && <AuthDropdown />}
 
           {/* Hamburger menu button for mobile - inside nav-actions */}
           <button
@@ -115,6 +123,7 @@ const Navigation: React.FC = () => {
             className={`hamburger-button ${mobileMenuOpen ? 'open' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             <span className={`hamburger-line ${mobileMenuOpen ? 'open' : ''}`}></span>
             <span className={`hamburger-line ${mobileMenuOpen ? 'open' : ''}`}></span>

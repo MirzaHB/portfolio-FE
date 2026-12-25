@@ -1,19 +1,29 @@
 .blog-post-container {
-  max-width: 1000px;
+  max-width: var(--page-width);
   margin: 0 auto;
-  padding: 2rem 1rem;
-  line-height: 1.8;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  padding: 2.5rem var(--gutter) 2rem;
+  line-height: 1.7;
+}
+
+/* Keep the reading measure comfortable; the page frame stays aligned with
+   the nav, the text column doesn't stretch across it. */
+.blog-post-container > * {
+  max-width: 44rem;
 }
 
 .blog-post-loading,
 .blog-post-error {
-  text-align: center;
-  padding: 3rem 1rem;
+  padding: 3rem 0;
 }
 
-.blog-post-error {
-  color: #e74c3c;
+.blog-post-error h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.blog-post-error p {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
 }
 
 .blog-post-actions {
@@ -31,11 +41,11 @@
 }
 
 .back-btn {
-  background: var(--accent-fill-hover);
-  color: white;
-  border: none;
-  padding: 0.75rem;
-  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  padding: 0;
+  border-radius: var(--radius);
   cursor: pointer;
   font-size: 1.2rem;
   transition: all 0.2s ease;
@@ -47,15 +57,14 @@
 }
 
 .back-btn:hover {
-  background: var(--accent-fill);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(var(--accent-rgb) / 0.4);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .edit-btn {
-  background: #f39c12;
-  color: white;
-  border: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
@@ -64,8 +73,8 @@
 }
 
 .edit-btn:hover:not(:disabled) {
-  background: #e67e22;
-  transform: translateY(-1px);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .edit-btn:disabled {
@@ -74,8 +83,8 @@
 }
 
 .delete-btn {
-  background: #e74c3c;
-  color: white;
+  background: var(--danger);
+  color: var(--on-accent);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 4px;
@@ -85,8 +94,7 @@
 }
 
 .delete-btn:hover:not(:disabled) {
-  background: #c0392b;
-  transform: translateY(-1px);
+  background: var(--danger);
 }
 
 .delete-btn:disabled {
@@ -95,16 +103,16 @@
 }
 
 .edit-form-container {
-  background: #f8f9fa;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 2rem;
 }
 
 .edit-form h3 {
   margin: 0 0 1.5rem 0;
-  color: #102f27;
+  color: var(--text);
   font-size: 1.5rem;
 }
 
@@ -115,7 +123,7 @@
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #102f27;
+  color: var(--text);
   font-weight: 600;
   font-size: 0.95rem;
 }
@@ -124,7 +132,7 @@
 .form-group textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--line);
   border-radius: 4px;
   font-size: 0.95rem;
   font-family: inherit;
@@ -135,7 +143,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
 }
 
 .form-group textarea {
@@ -150,8 +158,8 @@
 }
 
 .submit-btn {
-  background: #27ae60;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
@@ -162,14 +170,13 @@
 }
 
 .submit-btn:hover {
-  background: #229954;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  background: var(--accent-hover);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .cancel-btn {
-  background: #95a5a6;
-  color: white;
+  background: var(--text-faint);
+  color: var(--on-accent);
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
@@ -179,8 +186,7 @@
 }
 
 .cancel-btn:hover {
-  background: #6b7a70;
-  transform: translateY(-1px);
+  background: var(--text-muted);
 }
 
 .blog-post-header {
@@ -192,11 +198,13 @@
 }
 
 .blog-post-title {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #102f27;
-  margin-bottom: 1rem;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 400;
+  font-synthesis: none;
+  color: var(--text);
+  margin: 0 0 1rem;
+  line-height: 1.1;
 }
 
 .blog-post-info {
@@ -204,12 +212,12 @@
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
-  color: #6b7a70;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .info-divider {
-  color: #bdc3c7;
+  color: var(--text-faint);
 }
 
 .blog-post-date {
@@ -221,15 +229,10 @@
 }
 
 .blog-post-summary {
-  font-size: 1.55rem;
-  color: #5d6d7e;
-  font-style: italic;
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  background: #f8f9fa;
-  border-left: 4px solid var(--accent);
-  border-radius: 0 4px 4px 0;
-  line-height: 1.7;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
 }
 
 .blog-post-tags {
@@ -241,12 +244,15 @@
 /* inline-flex centering: these are links, so the global 44px touch target in
    index.css applies and the text would otherwise sit at the top of the pill */
 .blog-post-tag {
-  background: #eef2ec;
-  color: #102f27;
-  padding: 0.3rem 0.8rem;
-  border-radius: 15px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  min-height: 0;
+  min-width: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 400;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -255,9 +261,8 @@
 }
 
 .blog-post-tag:hover {
-  background: rgb(var(--accent-rgb) / 0.15);
+  border-color: var(--accent);
   color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .blog-post-tag:focus-visible {
@@ -266,171 +271,18 @@
 }
 
 .blog-post-content {
-  color: #102f27;
-  font-size: 1.5rem;
-  line-height: 1.9;
-  font-weight: 500;
-}
-
-/* Markdown styling */
-.markdown-h1 {
-  font-size: 2.2rem;
-  font-weight: bold;
-  color: #102f27;
-  margin: 2.5rem 0 1.5rem 0;
-  border-bottom: 2px solid #eef2ec;
-  padding-bottom: 0.5rem;
-}
-
-.markdown-h2 {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: #2f3d35;
-  margin: 2rem 0 1rem 0;
-}
-
-.markdown-h3 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #2f3d35;
-  margin: 1.8rem 0 1rem 0;
-}
-
-.markdown-h4 {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: #2f3d35;
-  margin: 1.5rem 0 0.8rem 0;
-}
-
-.markdown-h5 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #2f3d35;
-  margin: 1.3rem 0 0.8rem 0;
-}
-
-.markdown-h6 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #2f3d35;
-  margin: 1.2rem 0 0.8rem 0;
-}
-
-.markdown-p {
-  margin: 1.3rem 0;
-  color: #102f27;
-  font-size: 1.5rem;
-  line-height: 1.9;
-  font-weight: 500;
-}
-
-.markdown-code-inline {
-  background: #f8f9fa;
-  color: #e74c3c;
-  padding: 0.2rem 0.4rem;
-  border-radius: 3px;
-  font-family: 'Courier New', monospace;
-  font-size: 0.9em;
-}
-
-.markdown-code-block {
-  font-family: 'Courier New', monospace;
-  font-size: 0.9em;
-}
-
-.markdown-pre {
-  background: #102f27;
-  color: #eef2ec;
-  padding: 1.5rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  margin: 1.5rem 0;
-  font-family: 'Courier New', monospace;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.markdown-blockquote {
-  border-left: 4px solid var(--accent);
-  background: #f8f9fa;
-  padding: 1rem 1.5rem;
-  margin: 1.5rem 0;
-  color: #5d6d7e;
-  font-style: italic;
-  border-radius: 0 4px 4px 0;
-  font-size: 1.5rem;
-  line-height: 1.8;
-  font-weight: 500;
-}
-
-.markdown-ul,
-.markdown-ol {
-  margin: 1.3rem 0;
-  padding-left: 2rem;
-}
-
-.markdown-li {
-  margin: 0.6rem 0;
-  color: #102f27;
-  font-size: 1.5rem;
-  line-height: 1.9;
-  font-weight: 500;
-}
-
-.markdown-link {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-bottom-color 0.2s ease;
-}
-
-.markdown-link:hover {
-  border-bottom-color: var(--accent);
-}
-
-.markdown-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 6px;
-  margin: 1.5rem auto;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  display: block;
-}
-
-.markdown-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.5rem 0;
-  background: white;
-  border-radius: 6px;
-  overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.markdown-th,
-.markdown-td {
-  padding: 0.8rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid #eef2ec;
-}
-
-.markdown-th {
-  background: #f8f9fa;
-  font-weight: 600;
-  color: #102f27;
-}
-
-.markdown-td {
-  color: #2f3d35;
+  color: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  font-weight: 400;
 }
 
 /* Blog Photos Section */
 .blog-photos-section {
   margin: 2rem 0;
   padding: 1.5rem;
-  background: #f8f9fa;
-  border-radius: 12px;
+  background: var(--surface-sunk);
+  border-radius: var(--radius);
 }
 
 .blog-photos-grid {
@@ -441,15 +293,14 @@
 
 .blog-photo-item {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--line);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .blog-photo-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .blog-photo {
@@ -463,14 +314,14 @@
 .admin-photo-management {
   margin: 2rem 0;
   padding: 2rem;
-  background: linear-gradient(135deg, rgb(var(--accent-rgb) / 0.05) 0%, rgb(var(--gold-rgb) / 0.05) 100%);
-  border-radius: 12px;
+  background: var(--surface-sunk);
+  border-radius: var(--radius);
   border: 2px dashed rgb(var(--accent-rgb) / 0.3);
 }
 
 .photo-management-title {
   margin: 0 0 1rem 0;
-  color: #102f27;
+  color: var(--text);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -481,16 +332,16 @@
   background: rgb(var(--accent-rgb) / 0.08);
   border-left: 3px solid var(--accent);
   border-radius: 4px;
-  color: #102f27;
+  color: var(--text);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
 .photo-management-info code {
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--surface-sunk);
   padding: 0.2rem 0.4rem;
   border-radius: 3px;
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-code);
   font-size: 0.9em;
   color: var(--accent);
 }
@@ -502,21 +353,21 @@
 }
 
 .photo-management-item {
-  background: white;
-  border-radius: 8px;
+  background: var(--surface);
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .photo-management-header {
   padding: 0.75rem 1rem;
-  background: #f8f9fa;
-  border-bottom: 1px solid #e0e0e0;
+  background: var(--surface-sunk);
+  border-bottom: 1px solid var(--line);
 }
 
 .photo-number {
   font-weight: 600;
-  color: #102f27;
+  color: var(--text);
   font-size: 0.9rem;
 }
 
@@ -533,15 +384,15 @@
 
 .photo-url-container {
   padding: 0.75rem;
-  background: #f8f9fa;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  background: var(--surface-sunk);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .photo-url-label {
   display: block;
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 0.5rem;
   font-weight: 500;
 }
@@ -550,9 +401,9 @@
   width: 100%;
   padding: 0.5rem;
   font-size: 0.85rem;
-  font-family: 'Courier New', monospace;
-  background: white;
-  border: 1px solid #ddd;
+  font-family: var(--font-code);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -560,20 +411,20 @@
 
 .photo-url-input:hover {
   border-color: var(--accent);
-  background: #f0f4ff;
+  background: var(--surface-sunk);
 }
 
 .photo-url-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
 }
 
 .photo-actions {
   display: flex;
   gap: 0.5rem;
   padding: 0.75rem;
-  background: white;
+  background: var(--surface);
 }
 
 .replace-photo-btn,
@@ -589,23 +440,21 @@
 }
 
 .replace-photo-btn {
-  background: var(--accent-fill);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .replace-photo-btn:hover:not(:disabled) {
-  background: var(--accent-fill-hover);
-  transform: translateY(-1px);
+  background: var(--accent-hover);
 }
 
 .delete-photo-btn-small {
-  background: #e74c3c;
-  color: white;
+  background: var(--danger);
+  color: var(--on-accent);
 }
 
 .delete-photo-btn-small:hover:not(:disabled) {
-  background: #c0392b;
-  transform: translateY(-1px);
+  background: var(--danger);
 }
 
 .replace-photo-btn:disabled,
@@ -633,7 +482,7 @@
   justify-content: center;
   height: 100%;
   gap: 0.75rem;
-  background: #f8f9fa;
+  background: var(--surface-sunk);
   transition: background 0.3s ease;
 }
 
@@ -649,34 +498,18 @@
 .upload-text {
   font-size: 1rem;
   font-weight: 600;
-  color: #102f27;
+  color: var(--text);
 }
 
 .upload-hint {
   font-size: 0.8rem;
-  color: #6b7a70;
+  color: var(--text-muted);
 }
 
 /* Responsive design */
 @media (max-width: 768px) {
   .blog-post-container {
-    padding: 1rem 0.5rem;
-  }
-
-  .blog-post-title {
-    font-size: 2rem;
-  }
-
-  .markdown-h1 {
-    font-size: 1.8rem;
-  }
-
-  .markdown-h2 {
-    font-size: 1.5rem;
-  }
-
-  .markdown-h3 {
-    font-size: 1.3rem;
+    padding: 1.5rem var(--gutter);
   }
 
   .blog-post-info {
@@ -687,20 +520,6 @@
 
   .info-divider {
     display: none;
-  }
-
-  .markdown-pre {
-    padding: 1rem;
-    font-size: 0.8rem;
-  }
-
-  .markdown-table {
-    font-size: 0.9rem;
-  }
-
-  .markdown-th,
-  .markdown-td {
-    padding: 0.6rem 0.8rem;
   }
 
   .blog-photos-grid {

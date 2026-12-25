@@ -35,6 +35,43 @@ export const MoonIcon: React.FC<IconProps> = (props) => (
   </Icon>
 );
 
+// Half-filled circle: one control for "switch theme" that doesn't change
+// shape depending on the current mode.
+export const ContrastIcon: React.FC<IconProps> = (props) => (
+  <Icon {...props}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+  </Icon>
+);
+
+export const MusicIcon: React.FC<IconProps> = (props) => (
+  <Icon {...props}>
+    <path d="M9 18V5l11-2v13" />
+    <circle cx="6.5" cy="18" r="2.5" />
+    <circle cx="17.5" cy="16" r="2.5" />
+  </Icon>
+);
+
+export const VolumeIcon: React.FC<IconProps> = (props) => (
+  <Icon {...props}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+  </Icon>
+);
+
+export const TrashIcon: React.FC<IconProps> = (props) => (
+  <Icon {...props}>
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+  </Icon>
+);
+
+export const PencilIcon: React.FC<IconProps> = (props) => (
+  <Icon {...props}>
+    <path d="M4 20h4L19 9l-4-4L4 16z" />
+    <path d="M13.5 6.5l4 4" />
+  </Icon>
+);
+
 export const PawIcon: React.FC<IconProps> = (props) => (
   <Icon {...props}>
     <circle cx="5.5" cy="10" r="2" />

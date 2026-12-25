@@ -1,0 +1,47 @@
+.site-footer {
+  margin-top: 6rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.5rem;
+  /* Clear the music button in the bottom-right corner. */
+  padding-bottom: 5.5rem;
+}
+
+.site-footer-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.site-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.site-footer-links a,
+.site-footer-signin {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-footer-links a:hover,
+.site-footer-signin:hover {
+  color: var(--accent);
+}

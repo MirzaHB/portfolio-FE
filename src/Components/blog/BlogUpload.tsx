@@ -161,7 +161,7 @@ const BlogUpload: React.FC = () => {
     <div className="blog-upload-container">
       <div className="upload-header">
         <h1 className="upload-title">
-          Upload <span className="title-highlight">Blog Post</span>
+          Upload a blog post
         </h1>
         <p className="upload-subtitle">
           Share your thoughts and ideas with the world
@@ -174,7 +174,6 @@ const BlogUpload: React.FC = () => {
             <div className="file-upload-area">
               {file ? (
                 <div className="file-selected">
-                  <span className="file-icon">📄</span>
                   <div className="file-info">
                     <span className="file-name">{file.name}</span>
                     <span className="file-size">{formatFileSize(file.size)}</span>
@@ -182,7 +181,6 @@ const BlogUpload: React.FC = () => {
                 </div>
               ) : (
                 <div className="file-placeholder">
-                  <span className="upload-icon">📤</span>
                   <span className="upload-text">Click to select blog file</span>
                   <span className="upload-hint">Markdown, PDF, DOC, or TXT files (Max 50MB)</span>
                 </div>
@@ -274,7 +272,6 @@ const BlogUpload: React.FC = () => {
                         </div>
                       ) : (
                         <div className="photo-placeholder">
-                          <span className="photo-icon">🖼️</span>
                           <span className="photo-text">Photo {num}</span>
                           <span className="photo-hint">Max 10MB</span>
                         </div>
@@ -296,14 +293,12 @@ const BlogUpload: React.FC = () => {
 
         {error && (
           <div className="upload-error">
-            <span className="error-icon">⚠️</span>
             {error}
           </div>
         )}
 
         {uploadResult && (
           <div className="upload-success">
-            <span className="success-icon">✅</span>
             {uploadResult}
           </div>
         )}
@@ -320,7 +315,6 @@ const BlogUpload: React.FC = () => {
             </>
           ) : (
             <>
-              <span className="upload-btn-icon">📤</span>
               Upload Blog Post
             </>
           )}

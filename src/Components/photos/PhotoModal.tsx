@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { PhotoMetadata, deletePhoto, updatePhotoDescription } from '../../api/photo-api';
 import { useAuth } from '../../auth/useAuth';
 import './PhotoModal.css';
+import { PencilIcon, TrashIcon } from '../icons';
 
 interface PhotoModalProps {
   photo: PhotoMetadata | null;
@@ -251,8 +252,9 @@ const PhotoModal: React.FC<PhotoModalProps> = ({ photo, isOpen, onClose, onDelet
             onClick={handleDelete}
             disabled={isDeleting}
             title="Delete photo"
+            aria-label="Delete photo"
           >
-            {isDeleting ? '...' : '🗑️'}
+            {isDeleting ? '…' : <TrashIcon size={18} />}
           </button>
         )}
 
@@ -261,8 +263,9 @@ const PhotoModal: React.FC<PhotoModalProps> = ({ photo, isOpen, onClose, onDelet
             className="photo-modal-edit-description"
             onClick={handleStartEditing}
             title={description ? 'Edit this description' : 'Write a description for this photo'}
+            aria-label={description ? 'Edit this description' : 'Write a description for this photo'}
           >
-            ✏️
+            <PencilIcon size={18} />
           </button>
         )}
 

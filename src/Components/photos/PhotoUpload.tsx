@@ -116,8 +116,8 @@ const PhotoUpload: React.FC = () => {
       // finishes — so say so, or a quick trip to the gallery looks like a failure.
       setStatusMessage(
         selectedFile.type === 'image/avif'
-          ? '✅ Uploaded. It is in the gallery now.'
-          : '✅ Uploaded. It is being converted and will appear in the gallery in a few seconds.'
+          ? 'Uploaded. It is in the gallery now.'
+          : 'Uploaded. It is being converted and will appear in the gallery in a few seconds.'
       );
       setSelectedFile(null);
       setPreviewUrl('');
@@ -169,7 +169,6 @@ const PhotoUpload: React.FC = () => {
             id="photo-upload"
           />
           <label htmlFor="photo-upload" className={`file-input-label ${uploading ? 'disabled' : ''}`}>
-            <span className="upload-icon">📷</span>
             <span className="upload-text">
               {selectedFile ? 'Change Photo' : 'Choose Photo'}
             </span>
@@ -237,7 +236,7 @@ const PhotoUpload: React.FC = () => {
 
         {error && (
           <div className="status-message error">
-            ⚠️ {error}
+            {error}
           </div>
         )}
       </div>

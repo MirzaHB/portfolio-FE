@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 import App from './App';
 
@@ -25,6 +25,7 @@ beforeEach(() => {
 
 test('renders the portfolio home page', () => {
   render(<App />);
-  expect(screen.getByRole('link', { name: /explore gallery/i })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /read blogs/i })).toBeInTheDocument();
+  const intro = screen.getByRole('heading', { level: 1, name: /i'm hassan/i });
+  expect(within(intro).getByRole('link', { name: 'photos' })).toHaveAttribute('href', '/photos');
+  expect(within(intro).getByRole('link', { name: 'write' })).toHaveAttribute('href', '/blog');
 });

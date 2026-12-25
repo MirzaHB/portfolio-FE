@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { MusicIcon, VolumeIcon } from './icons';
 import './MusicPlayer.css';
 
 interface Track {
@@ -22,7 +23,7 @@ const MusicPlayer: React.FC = () => {
   const tracks: Track[] = [
     {
       id: '1',
-      title: 'Golden Brown Instruental',
+      title: 'Golden Brown Instrumental',
       artist: 'Mattip-music',
       file: '/audio/Golden Brown V2.mp3'
     },
@@ -35,7 +36,7 @@ const MusicPlayer: React.FC = () => {
     {
       id: '3',
       title: 'Missing Life',
-      artist: 'Background Music',
+      artist: 'gabriawll, QKReign',
       file: '/audio/gabriawll, QKReign - Missing Life [NCS Release].mp3'
     }
   ];
@@ -182,30 +183,26 @@ const MusicPlayer: React.FC = () => {
           aria-label={showPlayer ? 'Hide music player' : 'Show music player'}
           aria-expanded={showPlayer}
         >
-          🎵
+          <MusicIcon size={18} />
         </button>
 
-        {/* Mini play/pause button when player is minimized */}
-        {!showPlayer && (
-          <button
-            className="music-mini-control"
-            onClick={(e) => {
-              e.stopPropagation();
-              togglePlay();
-            }}
-            title={isPlaying ? 'Pause' : 'Play'}
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-          >
-            {isPlaying ? (
-              <div className="pause-icon">
-                <span></span>
-                <span></span>
-              </div>
-            ) : (
-              <div className="play-icon"></div>
-            )}
-          </button>
-        )}
+        {/* Play/pause shortcut. Stays put while the panel is open, so neither
+            button moves under the cursor. */}
+        <button
+          className="music-mini-control"
+          onClick={togglePlay}
+          title={isPlaying ? 'Pause' : 'Play'}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+        >
+          {isPlaying ? (
+            <div className="pause-icon">
+              <span></span>
+              <span></span>
+            </div>
+          ) : (
+            <div className="play-icon"></div>
+          )}
+        </button>
       </div>
 
       {/* Music player panel */}
@@ -217,10 +214,11 @@ const MusicPlayer: React.FC = () => {
           aria-label="Background music player"
         >
           <div className="music-player-header">
-            <span className="music-title">🎶 Background Music</span>
+            <span className="music-title">Background music</span>
             <button
               className="music-close-btn"
               onClick={() => setShowPlayer(false)}
+              aria-label="Close music player"
             >
               ×
             </button>
@@ -277,7 +275,7 @@ const MusicPlayer: React.FC = () => {
           </div>
 
           <div className="volume-control">
-            <span aria-hidden="true">🔊</span>
+            <VolumeIcon size={16} className="volume-icon" />
             <input
               type="range"
               min="0"

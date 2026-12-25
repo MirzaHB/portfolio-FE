@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { getBlog, getBlogContent, deleteBlog, updateBlog, updateBlogContent, uploadBlogPhoto, deleteBlogPhoto, BlogPost as BlogPostType, formatBlogDate, parseTags } from '../../api/blog-api';
 import { useAuth } from '../../auth/useAuth';
 import TableOfContents from './TableOfContents';
-import { rehypeHeadingIds, scrollToHeading } from './headings';
+import { scrollToHeading } from './headings';
+import Markdown from '../common/Markdown';
 import MahoragaLoader from '../MahoragaLoader';
 import './BlogPost.css';
 
@@ -253,10 +252,10 @@ const BlogPost: React.FC = () => {
     return (
       <div className="blog-post-container">
         <div className="blog-post-error">
-          <h2>Error Loading Blog Post</h2>
+          <h2>This post didn't load</h2>
           <p>{error || 'Blog post not found'}</p>
-          <button onClick={handleBackClick} className="back-btn">
-            ← Back to Blog
+          <button onClick={handleBackClick} className="retry-btn">
+            Back to the blog
           </button>
         </div>
       </div>
@@ -269,7 +268,7 @@ const BlogPost: React.FC = () => {
 
       <div className="blog-post-header">
         <div className="blog-post-actions">
-          <button onClick={handleBackClick} className="back-btn">
+          <button onClick={handleBackClick} className="back-btn" aria-label="Back to the blog">
             ←
           </button>
 
@@ -280,28 +279,28 @@ const BlogPost: React.FC = () => {
                 className="edit-btn"
                 disabled={isDeleting || isEditingContent || isManagingPhotos}
               >
-                {isEditing ? 'Cancel Metadata Edit' : '✏️ Edit Metadata'}
+                {isEditing ? 'Cancel' : 'Edit details'}
               </button>
               <button
                 onClick={() => setIsEditingContent(!isEditingContent)}
                 className="edit-btn"
                 disabled={isDeleting || isEditing || isManagingPhotos}
               >
-                {isEditingContent ? 'Cancel Content Edit' : '📝 Edit Content'}
+                {isEditingContent ? 'Cancel' : 'Edit post'}
               </button>
               <button
                 onClick={() => setIsManagingPhotos(!isManagingPhotos)}
                 className="edit-btn"
                 disabled={isDeleting || isEditing || isEditingContent}
               >
-                {isManagingPhotos ? 'Close Photos' : '📸 Manage Photos'}
+                {isManagingPhotos ? 'Close photos' : 'Manage photos'}
               </button>
               <button
                 onClick={handleDelete}
                 className="delete-btn"
                 disabled={isDeleting || isEditing || isEditingContent || isManagingPhotos}
               >
-                {isDeleting ? 'Deleting...' : '🗑️ Delete'}
+                {isDeleting ? 'Deleting...' : 'Delete'}
               </button>
             </div>
           )}
@@ -462,14 +461,14 @@ const BlogPost: React.FC = () => {
                               disabled={isUploading || isDeleting}
                               style={{ display: 'none' }}
                             />
-                            {isUploading ? 'Uploading...' : '🔄 Replace'}
+                            {isUploading ? 'Uploading...' : 'Replace'}
                           </label>
                           <button
                             onClick={() => handlePhotoDelete(num)}
                             className="delete-photo-btn-small"
                             disabled={isUploading || isDeleting}
                           >
-                            {isDeleting ? 'Deleting...' : '🗑️ Delete'}
+                            {isDeleting ? 'Deleting...' : 'Delete'}
                           </button>
                         </div>
                       </div>
@@ -487,7 +486,6 @@ const BlogPost: React.FC = () => {
                             style={{ display: 'none' }}
                           />
                           <div className="upload-placeholder">
-                            <span className="upload-icon">📸</span>
                             <span className="upload-text">
                               {isUploading ? 'Uploading...' : 'Upload Photo'}
                             </span>
@@ -505,41 +503,7 @@ const BlogPost: React.FC = () => {
       </div>
 
       <div className="blog-post-content" ref={contentRef}>
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeHeadingIds]}
-          components={{
-            // Custom components for better styling; heading ids come from rehypeHeadingIds
-            h1: ({children, id}) => <h1 id={id} className="markdown-h1">{children}</h1>,
-            h2: ({children, id}) => <h2 id={id} className="markdown-h2">{children}</h2>,
-            h3: ({children, id}) => <h3 id={id} className="markdown-h3">{children}</h3>,
-            h4: ({children, id}) => <h4 id={id} className="markdown-h4">{children}</h4>,
-            h5: ({children, id}) => <h5 id={id} className="markdown-h5">{children}</h5>,
-            h6: ({children, id}) => <h6 id={id} className="markdown-h6">{children}</h6>,
-            p: ({children}) => <p className="markdown-p">{children}</p>,
-            code: ({children, className}) => {
-              const isInline = !className;
-              return isInline ?
-                <code className="markdown-code-inline">{children}</code> :
-                <code className={`markdown-code-block ${className}`}>{children}</code>;
-            },
-            pre: ({children}) => <pre className="markdown-pre">{children}</pre>,
-            blockquote: ({children}) => <blockquote className="markdown-blockquote">{children}</blockquote>,
-            ul: ({children}) => <ul className="markdown-ul">{children}</ul>,
-            ol: ({children}) => <ol className="markdown-ol">{children}</ol>,
-            li: ({children}) => <li className="markdown-li">{children}</li>,
-            a: ({children, href}) => {
-              const safe = !href || /^(https?:|mailto:|#|\/)/.test(href);
-              return <a className="markdown-link" href={safe ? href : '#'} target="_blank" rel="noopener noreferrer">{children}</a>;
-            },
-            img: ({src, alt}) => <img className="markdown-img" src={src} alt={alt} />,
-            table: ({children}) => <table className="markdown-table">{children}</table>,
-            th: ({children}) => <th className="markdown-th">{children}</th>,
-            td: ({children}) => <td className="markdown-td">{children}</td>,
-          }}
-        >
-          {content}
-        </ReactMarkdown>
+        <Markdown>{content}</Markdown>
       </div>
     </div>
   );

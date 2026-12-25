@@ -6,11 +6,68 @@ import {
   parseTags,
   formatBlogDate,
   sortBlogsByDate,
-  getTagCounts,
   filterBlogsByTag,
 } from '../api/blog-api';
 import MahoragaLoader from './MahoragaLoader';
 import './Blog.css';
+
+const postPath = (post: BlogPost) => `/blog/${post.id.replace('.md', '')}`;
+
+interface PostEntryProps {
+  post: BlogPost;
+  activeTag: string | null;
+  onTag: (tag: string) => void;
+  featured?: boolean;
+}
+
+/**
+ * One post. The title link stretches over the whole entry via ::after, so the
+ * entry is clickable while its tag buttons stay separately clickable above it.
+ * If the post has photos, the first one is used as a cover.
+ */
+const PostEntry: React.FC<PostEntryProps> = ({ post, activeTag, onTag, featured = false }) => {
+  const tags = parseTags(post.tags);
+  const cover = post.photoUrls?.[0];
+  const isActive = (tag: string) => !!activeTag && tag.toLowerCase() === activeTag.toLowerCase();
+
+  return (
+    <article className={`post-entry${featured ? ' post-entry--featured' : ''}${cover ? ' has-cover' : ''}`}>
+      {cover && (
+        <div className="post-cover">
+          <img src={cover} alt="" loading={featured ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      )}
+      <div className="post-entry-body">
+        <p className="post-meta">
+          {featured && <span className="post-latest">Latest post</span>}
+          <time>{formatBlogDate(post.createdDate || post.lastModified)}</time>
+        </p>
+        <h2 className="post-title">
+          <Link to={postPath(post)} className="post-title-link">
+            {post.title || 'Untitled post'}
+          </Link>
+        </h2>
+        {post.summary && <p className="post-summary">{post.summary}</p>}
+        {tags.length > 0 && (
+          <div className="post-tags">
+            {tags.map(tag => (
+              <button
+                key={tag}
+                type="button"
+                className={`post-tag${isActive(tag) ? ' active' : ''}`}
+                onClick={() => onTag(tag)}
+                aria-pressed={isActive(tag)}
+                aria-label={`Filter by tag ${tag}`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+};
 
 const Blog: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -44,27 +101,10 @@ const Blog: React.FC = () => {
     }
   };
 
-  const getBlogExcerpt = (blog: BlogPost): string => {
-    return blog.summary || 'No summary available for this blog post.';
-  };
-
-  const getBlogTags = (blog: BlogPost): string[] => {
-    return parseTags(blog.tags);
-  };
-
-  // Counts come from the full list so a tag's total doesn't change once filtered
-  const tagCounts = useMemo(() => getTagCounts(blogPosts), [blogPosts]);
   const visiblePosts = useMemo(
     () => filterBlogsByTag(blogPosts, activeTag),
     [blogPosts, activeTag]
   );
-
-  // Display label for the active tag, using the casing from the posts themselves
-  const activeTagLabel = useMemo(() => {
-    if (!activeTag) return null;
-    const match = tagCounts.find(t => t.tag.toLowerCase() === activeTag.toLowerCase());
-    return match ? match.tag : activeTag;
-  }, [activeTag, tagCounts]);
 
   const clearTag = () => {
     setSearchParams({});
@@ -81,7 +121,7 @@ const Blog: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="blog-container">
+      <div className="page">
         <MahoragaLoader label="Loading blog posts…" />
       </div>
     );
@@ -89,103 +129,57 @@ const Blog: React.FC = () => {
 
   if (error) {
     return (
-      <div className="blog-container">
+      <div className="page">
         <div className="blog-error">
-          <h2>Error Loading Blogs</h2>
+          <h2>The blog didn't load</h2>
           <p>{error}</p>
           <button onClick={loadBlogs} className="retry-btn">
-            Try Again
+            Try again
           </button>
         </div>
       </div>
     );
   }
 
+  const [latest, ...rest] = visiblePosts;
+
   return (
-    <div className="blog-container">
-      <div className="blog-header">
-        <h1 className="blog-title">
-          My <span className="title-highlight">Blog</span>
-        </h1>
-        <p className="blog-subtitle">
-          Thoughts, ideas, and whatever I'm into
+    <div className="page blog">
+      <header className="page-header">
+        <h1 className="page-title">Blog</h1>
+        <p className="page-intro">
+          Thoughts, ideas, and whatever I'm into.
         </p>
-      </div>
+      </header>
 
-      <div className="posts-section">
-        <div className="section-heading">
-          <h2 className="section-title">
-            {activeTagLabel ? (
-              <>
-                <span className="section-title-tag">{activeTagLabel}</span>
-                <span className="section-title-count">
-                  {visiblePosts.length} {visiblePosts.length === 1 ? 'post' : 'posts'}
-                </span>
-              </>
-            ) : (
-              'All Posts'
-            )}
-          </h2>
-          {activeTagLabel && (
-            <button onClick={clearTag} className="clear-filter-btn">
-              Clear ×
-            </button>
-          )}
+      {activeTag && latest && (
+        <p className="tag-status">
+          Posts tagged “{activeTag}”
+          <button type="button" className="tag-status-clear" onClick={clearTag}>
+            Show all posts
+          </button>
+        </p>
+      )}
+
+      {!latest ? (
+        <div className="posts-empty">
+          <p>No posts tagged “{activeTag}”.</p>
+          <button onClick={clearTag} className="retry-btn">
+            Show all posts
+          </button>
         </div>
-
-        {visiblePosts.length === 0 ? (
-          <div className="posts-empty">
-            <p>No posts tagged “{activeTagLabel}”.</p>
-            <button onClick={clearTag} className="retry-btn">
-              Show all posts
-            </button>
-          </div>
-        ) : (
-          <div className="posts-grid">
-            {visiblePosts.map(post => (
-              <article key={post.id} className="blog-post">
-                <div className="post-content-small">
-                  <div className="post-meta">
-                    <span className="post-date">{formatBlogDate(post.createdDate || post.lastModified)}</span>
-                    {post.photoCount !== undefined && post.photoCount > 0 && (
-                      <>
-                        <span className="post-divider">•</span>
-                        <span className="post-photos">📸 {post.photoCount}</span>
-                      </>
-                    )}
-                  </div>
-                  {/* The title link stretches over the whole card via ::after, so the
-                      card is clickable while tags stay separately interactive above it */}
-                  <h3 className="post-title-small">
-                    <Link to={`/blog/${post.id.replace('.md', '')}`} className="post-title-link">
-                      {post.title || 'Untitled Post'}
-                    </Link>
-                  </h3>
-                  <p className="post-excerpt-small">{getBlogExcerpt(post)}</p>
-                  <div className="post-tags">
-                    {getBlogTags(post).map(tag => (
-                      <button
-                        key={tag}
-                        type="button"
-                        className={`post-tag-small${
-                          activeTag && tag.toLowerCase() === activeTag.toLowerCase() ? ' active' : ''
-                        }`}
-                        onClick={() => toggleTag(tag)}
-                        aria-pressed={
-                          !!activeTag && tag.toLowerCase() === activeTag.toLowerCase()
-                        }
-                        aria-label={`Filter by tag ${tag}`}
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
+      ) : (
+        <>
+          <PostEntry post={latest} activeTag={activeTag} onTag={toggleTag} featured />
+          {rest.length > 0 && (
+            <div className="posts-grid">
+              {rest.map(post => (
+                <PostEntry key={post.id} post={post} activeTag={activeTag} onTag={toggleTag} />
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 };

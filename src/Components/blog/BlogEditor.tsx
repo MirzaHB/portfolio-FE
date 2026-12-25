@@ -262,7 +262,6 @@ const BlogEditor: React.FC = () => {
                         </div>
                       ) : (
                         <div className="photo-placeholder">
-                          <span className="photo-icon">🖼️</span>
                           <span className="photo-text">Photo {num}</span>
                           <span className="photo-hint">Max 10MB</span>
                         </div>
@@ -290,7 +289,7 @@ const BlogEditor: React.FC = () => {
               <span className="stat">Characters: {characterCount}</span>
             </div>
             <div className="formatting-hint">
-              💡 Supports Markdown formatting
+              Supports Markdown formatting
             </div>
           </div>
           <textarea

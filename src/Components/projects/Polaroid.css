@@ -1,0 +1,76 @@
+/* An instant print. The frame stays light in both themes, like real paper,
+   which is what makes it read as a physical object on the page. */
+.polaroid {
+  --paper: #fbfaf6;
+  --paper-ink: #2b2a27;
+
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.6rem 0.6rem 0;
+  background: var(--paper);
+  border: 0;
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 6px 18px rgb(0 0 0 / 0.1);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: center;
+  font: inherit;
+  color: var(--paper-ink);
+}
+
+.dark-theme .polaroid {
+  --paper: #f1efe8;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 8px 22px rgb(0 0 0 / 0.35);
+}
+
+.polaroid--button {
+  cursor: zoom-in;
+}
+
+/* Straightens and lifts a little when you reach for it. */
+.polaroid--button:hover,
+.polaroid--button:focus-visible {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.12),
+    0 14px 30px rgb(0 0 0 / 0.16);
+}
+
+.polaroid-photo {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #dcdad3;
+}
+
+.polaroid-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  display: block;
+  padding: 0.55rem 0.25rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--paper-ink);
+}
+
+/* No caption: keep the thick bottom edge that makes it look like a print. */
+.polaroid-photo:last-child {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+  .polaroid {
+    transform: rotate(calc(var(--tilt, 0deg) / 2));
+  }
+}

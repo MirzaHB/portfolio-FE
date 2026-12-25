@@ -4,6 +4,8 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import Layout from './Components/layout/Layout';
 import Home from './Components/Home';
 import Projects from './Components/projects/Projects';
+import ProjectDetail from './Components/projects/ProjectDetail';
+import ProjectEditor from './Components/projects/ProjectEditor';
 import PhotoUpload from './Components/photos/PhotoUpload';
 import PhotoGallery from './Components/photos/PhotoGallery';
 import Blog from './Components/Blog';
@@ -12,7 +14,6 @@ import BlogPost from './Components/blog/BlogPost';
 import BlogEditor from './Components/blog/BlogEditor';
 import AdminRoute from './Components/auth/AdminRoute';
 import { API_BASE_URL } from './api/api-client';
-import './styles/darkTheme.css';
 
 const App: React.FC = () => {
   // Wake up the backend server on app load
@@ -31,6 +32,17 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/new" element={
+              <AdminRoute>
+                <ProjectEditor key="new" />
+              </AdminRoute>
+            } />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="/projects/:id/edit" element={
+              <AdminRoute>
+                <ProjectEditor key="edit" />
+              </AdminRoute>
+            } />
             <Route path="/photo-upload" element={
               <AdminRoute>
                 <PhotoUpload />

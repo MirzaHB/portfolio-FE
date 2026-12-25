@@ -8,10 +8,12 @@
 
 .gallery-title {
   text-align: center;
-  margin-bottom: 40px;
-  color: #333;
-  font-size: 2.5rem;
-  font-weight: 600;
+  margin: 0.5em 0 0.75em;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.1;
   padding: 0 10px;
   box-sizing: border-box;
 }
@@ -47,7 +49,7 @@
   border-radius: 16px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
   transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.2s ease;
-  background: #f8f9fa;
+  background: var(--surface-sunk);
   margin-bottom: 20px;
   break-inside: avoid;
   display: block;
@@ -97,7 +99,7 @@
   text-align: center;
   padding: 40px;
   font-size: 1.2rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .loading {
@@ -120,8 +122,8 @@
 }
 
 .load-more-btn {
-  background: var(--accent-fill);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 15px 40px;
   border-radius: 50px;
@@ -172,9 +174,9 @@
   text-align: center;
   padding: 30px;
   font-size: 1.1rem;
-  color: #666;
+  color: var(--text-muted);
   font-weight: 500;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--line);
   margin-top: 40px;
 }
 
@@ -185,7 +187,7 @@
   align-items: center;
   justify-content: center;
   height: 200px;
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.9rem;
   width: 100%;
   max-width: 100%;
@@ -195,7 +197,7 @@
 .photo-spinner {
   width: 24px;
   height: 24px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--line);
   border-top: 2px solid var(--accent);
   border-radius: 50%;
   animation: photoSpin 0.8s linear infinite;
@@ -213,8 +215,8 @@
   align-items: center;
   justify-content: center;
   height: 200px;
-  background: #ffeaa7;
-  color: #636e72;
+  background: var(--surface-sunk);
+  color: var(--text-muted);
   font-size: 0.9rem;
   text-align: center;
   padding: 20px;
@@ -231,8 +233,8 @@
 .photo-error button {
   margin-top: 10px;
   padding: 8px 16px;
-  background: var(--accent-fill);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   border-radius: 6px;
   cursor: pointer;

@@ -447,21 +447,21 @@ const PhotoGallery: React.FC = () => {
   if (error) {
     return (
       <div className="empty-state">
-        <p>Error loading photos: {error}</p>
-        <button onClick={loadAllPhotos} style={{ marginTop: '10px', padding: '8px 16px' }}>
-          Retry
+        <p>The photos didn't load: {error}</p>
+        <button onClick={loadAllPhotos} className="retry-btn">
+          Try again
         </button>
       </div>
     );
   }
 
   if (photos.length === 0) {
-    return <div className="empty-state">No photos found in the container.</div>;
+    return <div className="empty-state">No photos yet.</div>;
   }
 
   return (
     <div className="photo-gallery" ref={galleryRef}>
-      <h3 className="gallery-title">Photo Gallery</h3>
+      <h1 className="gallery-title">Photos</h1>
 
       <div className="photo-grid-balanced">
         {columns.map((column, columnIndex) => (

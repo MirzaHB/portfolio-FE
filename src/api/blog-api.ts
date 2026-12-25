@@ -117,11 +117,6 @@ export const parseTags = (tagsString?: string): string[] => {
   return tagsString.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
 };
 
-export interface TagCount {
-  tag: string;
-  count: number;
-}
-
 // Sort newest first. The API returns blobs in GUID order, so the list must be
 // sorted client-side or posts appear in an arbitrary order.
 export const sortBlogsByDate = (posts: BlogPost[]): BlogPost[] => {
@@ -133,28 +128,6 @@ export const sortBlogsByDate = (posts: BlogPost[]): BlogPost[] => {
   };
 
   return [...posts].sort((a, b) => timestamp(b) - timestamp(a));
-};
-
-// Count posts per tag, deduping case-insensitively so "Tech" and "tech" stay
-// one entry. The first casing encountered becomes the display label.
-export const getTagCounts = (posts: BlogPost[]): TagCount[] => {
-  const counts = new Map<string, TagCount>();
-
-  posts.forEach(post => {
-    parseTags(post.tags).forEach(tag => {
-      const key = tag.toLowerCase();
-      const existing = counts.get(key);
-      if (existing) {
-        existing.count++;
-      } else {
-        counts.set(key, { tag, count: 1 });
-      }
-    });
-  });
-
-  return Array.from(counts.values()).sort(
-    (a, b) => b.count - a.count || a.tag.localeCompare(b.tag)
-  );
 };
 
 // Filter posts by tag. A null/empty tag returns everything.

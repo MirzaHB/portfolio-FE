@@ -1,0 +1,138 @@
+.project-detail {
+  padding-top: 2rem;
+}
+
+.project-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-back,
+.project-edit-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.project-back::before {
+  content: '← ';
+  white-space: pre;
+}
+
+.project-back:hover,
+.project-edit-link:hover {
+  color: var(--accent);
+}
+
+.project-edit-link {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.project-detail-header {
+  max-width: 44rem;
+  padding: 2.5rem 0 3rem;
+}
+
+.project-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.project-detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1;
+}
+
+.project-detail-summary {
+  margin: 1.25rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.project-detail-tech {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-faint);
+}
+
+/* Photos pinned up like prints on a board: up to three across, slightly
+   off-straight, each one opens larger. */
+.pinboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  align-items: start;
+  padding: 0.5rem 0.5rem 3.5rem;
+}
+
+.pinboard--1 {
+  grid-template-columns: minmax(0, 560px);
+}
+
+.pinboard--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Stagger every other print down a little so the row isn't a straight line. */
+.pinboard-item:nth-child(3n + 2) {
+  margin-top: 1.5rem;
+}
+
+.project-writeup {
+  max-width: 44rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-missing {
+  padding-top: 5rem;
+}
+
+.project-missing h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.project-missing p {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+}
+
+.project-missing .retry-btn {
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .pinboard,
+  .pinboard--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pinboard,
+  .pinboard--2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-inline: 0.75rem;
+  }
+
+  .pinboard-item:nth-child(3n + 2) {
+    margin-top: 0;
+  }
+}

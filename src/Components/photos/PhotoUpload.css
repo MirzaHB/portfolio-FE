@@ -2,14 +2,14 @@
   max-width: 600px;
   margin: 0 auto;
   padding: 30px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .upload-title {
   text-align: center;
-  color: #333;
+  color: var(--text);
   font-size: 2rem;
   font-weight: 600;
   margin-bottom: 30px;
@@ -44,9 +44,9 @@
   justify-content: center;
   min-height: 200px;
   padding: 20px;
-  border: 3px dashed #ddd;
-  border-radius: 12px;
-  background: #fafafa;
+  border: 3px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-sunk);
   cursor: pointer;
   transition: all 0.3s ease;
   text-align: center;
@@ -54,8 +54,7 @@
 
 .file-input-label:hover:not(.disabled) {
   border-color: var(--accent);
-  background: #f8f9ff;
-  transform: translateY(-2px);
+  background: rgb(var(--accent-rgb) / 0.05);
 }
 
 .file-input-label.disabled {
@@ -71,13 +70,13 @@
 .upload-text {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   margin-bottom: 5px;
 }
 
 .upload-hint {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .preview-container {
@@ -85,17 +84,17 @@
   align-items: center;
   gap: 20px;
   padding: 20px;
-  background: #f8f9fa;
-  border-radius: 12px;
-  border: 2px solid #e9ecef;
+  background: var(--surface-sunk);
+  border-radius: var(--radius);
+  border: 2px solid var(--surface-sunk);
 }
 
 .preview-image {
   width: 120px;
   height: 120px;
   object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .preview-info {
@@ -104,13 +103,13 @@
 
 .file-name {
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   margin: 0 0 5px 0;
   word-break: break-word;
 }
 
 .file-size {
-  color: #666;
+  color: var(--text-muted);
   margin: 0;
   font-size: 0.9rem;
 }
@@ -122,29 +121,28 @@
 }
 
 .upload-btn {
-  background: var(--accent-fill);
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   padding: 12px 30px;
-  border-radius: 25px;
+  border-radius: var(--radius);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgb(var(--accent-rgb) / 0.3);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .upload-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgb(var(--accent-rgb) / 0.4);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .clear-btn {
-  background: #6c757d;
-  color: white;
+  background: var(--text-muted);
+  color: var(--on-accent);
   border: none;
   padding: 12px 30px;
-  border-radius: 25px;
+  border-radius: var(--radius);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -152,8 +150,7 @@
 }
 
 .clear-btn:hover {
-  background: #5a6268;
-  transform: translateY(-2px);
+  background: var(--text);
 }
 
 @keyframes spin {
@@ -163,22 +160,22 @@
 
 .status-message {
   padding: 15px 20px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   text-align: center;
   font-weight: 500;
   margin: 10px 0;
 }
 
 .status-message.success {
-  background: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background: rgb(47 122 75 / 0.12);
+  color: var(--success);
+  border: 1px solid rgb(47 122 75 / 0.12);
 }
 
 .status-message.error {
-  background: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background: rgb(var(--danger-rgb) / 0.1);
+  color: var(--danger);
+  border: 1px solid rgb(var(--danger-rgb) / 0.1);
 }
 
 /* Description field */
@@ -192,23 +189,23 @@
 
 .upload-description-label {
   font-weight: 600;
-  color: #333;
+  color: var(--text);
   font-size: 0.95rem;
 }
 
 .upload-description-optional {
   font-weight: 400;
-  color: #888;
+  color: var(--text-faint);
 }
 
 .upload-description-input {
   width: 100%;
   min-height: 140px;
   padding: 14px;
-  border-radius: 8px;
-  border: 2px solid #e3e9e4;
-  background: #fff;
-  color: #102f27;
+  border-radius: var(--radius);
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.6;
@@ -219,7 +216,7 @@
 .upload-description-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.15);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.2);
 }
 
 .upload-description-input:disabled {

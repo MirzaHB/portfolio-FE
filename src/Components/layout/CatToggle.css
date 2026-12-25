@@ -1,8 +1,7 @@
 /* The button reuses .theme-toggle-nav for shape and colour. While the cat is
-   out the paw turns gold, so "away" is just the plain icon rather
-   than a faded one. */
+   out the paw is drawn in the accent, so "away" is just the plain icon. */
 .cat-toggle:not(.off) {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .cat-toggle-wrap {
@@ -23,12 +22,9 @@
   width: max-content;
   max-width: min(280px, calc(100vw - 40px));
   padding: 0.7rem 1rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgb(var(--accent-rgb) / 0.2);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  color: #102f27;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
   font-size: 0.85rem;
   line-height: 1.4;
   animation: catToastIn 0.3s ease;
@@ -40,12 +36,10 @@
   content: '';
   position: absolute;
   top: -6px;
-  right: 16px;
+  right: 14px;
   width: 12px;
   height: 12px;
   background: inherit;
-  border-left: 1px solid rgb(var(--accent-rgb) / 0.2);
-  border-top: 1px solid rgb(var(--accent-rgb) / 0.2);
   transform: rotate(45deg);
 }
 
