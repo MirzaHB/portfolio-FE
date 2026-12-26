@@ -335,7 +335,7 @@ const Writer: React.FC<{ session: Session; onDiscard: () => void }> = ({ session
       console.error('Failed to publish:', err);
       const reason = apiErrorMessage(err, 'Something went wrong while publishing');
       setError(!session.post && latest.current.post
-        ? `The post is live, but not finished: ${reason} Press Update to try again.`
+        ? `The post is live, but not finished: ${reason.replace(/[.\s]*$/, '.')} Press Update to try again.`
         : reason);
       setBusy(null);
     }

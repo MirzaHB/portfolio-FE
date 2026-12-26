@@ -158,7 +158,12 @@ const RichEditor: React.FC<Props> = ({
   editorRef.current = editor;
 
   useImperativeHandle(ref, () => ({
-    focusStart: () => { editorRef.current?.commands.focus('start'); },
+    focusStart: () => {
+      // The focus command waits for the next frame, and anything typed before
+      // then would still go to the title. Focusing the view is immediate.
+      editorRef.current?.view.focus();
+      editorRef.current?.commands.focus('start');
+    },
   }), []);
 
   const onNodeChange = useCallback(({ node, pos }: { node: ProseMirrorNode | null; pos: number }) => {

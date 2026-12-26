@@ -58,6 +58,14 @@ test('a new post is autosaved, and an empty one is not published', async () => {
   expect(api.createBlog).not.toHaveBeenCalled();
 });
 
+test('Enter in the title moves to the body at once, so fast typing is not left behind', async () => {
+  open('/blog-editor?draft=a');
+  const title = await screen.findByLabelText('Title');
+  title.focus();
+  fireEvent.keyDown(title, { key: 'Enter' });
+  expect(screen.getByRole('textbox', { name: 'Post' })).toHaveFocus();
+});
+
 test('opening a post and clicking in it is not an edit', async () => {
   open('/blog/p/edit');
   fireEvent.focus(await screen.findByRole('textbox', { name: 'Post' }));
