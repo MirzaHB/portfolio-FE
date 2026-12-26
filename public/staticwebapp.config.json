@@ -1,6 +1,12 @@
 {
   "routes": [
     {
+      "route": "/assets/*",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
       "route": "/api/*",
       "rewrite": "https://bagelb0y-c6gfhyfsheebdzdm.canadacentral-01.azurewebsites.net/api/",
       "headers": {

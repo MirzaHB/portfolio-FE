@@ -9,8 +9,10 @@ import './MahoragaFigure.css';
  */
 const MahoragaFigure: React.FC = () => (
   <div className="mahoraga" aria-hidden="true">
-    <img className="mahoraga-anim" src="/mahoraga-peek.webp" alt="" />
-    <img className="mahoraga-still" src="/mahoraga-peek-still.png" alt="" />
+    <picture>
+      <source srcSet="/mahoraga-peek-still.png" media="(prefers-reduced-motion: reduce)" />
+      <img src="/mahoraga-peek.webp" alt="" />
+    </picture>
   </div>
 );
 

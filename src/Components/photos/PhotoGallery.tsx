@@ -289,10 +289,6 @@ const PhotoGallery: React.FC = () => {
       imageHeightsRef.current[blobName] = actualHeight;
       pendingHeightsRef.current[blobName] = actualHeight;
 
-      // Use photosRef to avoid stale closure — photosRef always points to latest photos array
-      const photo = photosRef.current.find(p => p.blobName === blobName);
-      const hasMetadata = photo?.width && photo?.height;
-
       // Clear existing batch timer
       if (batchTimeoutRef.current) {
         clearTimeout(batchTimeoutRef.current);
@@ -300,6 +296,12 @@ const PhotoGallery: React.FC = () => {
 
       // Batch state update - wait for 250ms of no new images
       batchTimeoutRef.current = setTimeout(() => {
+        // Checked across the whole batch, not just the photo that finished last.
+        // photosRef avoids a stale closure: it always holds the latest list.
+        const allHaveMetadata = photosRef.current.every(
+          p => !(p.blobName in pendingHeightsRef.current) || (p.width && p.height)
+        );
+
         // Single state update for all pending images
         setImageHeights(prev => {
           const updated = { ...prev, ...pendingHeightsRef.current };
@@ -308,9 +310,9 @@ const PhotoGallery: React.FC = () => {
           return updated;
         });
 
-        // Only redistribute if photo lacks metadata (old photos without dimensions)
+        // Only redistribute if a photo lacks metadata (old photos without dimensions)
         // Photos with metadata should already be accurately placed
-        if (!hasMetadata) {
+        if (!allHaveMetadata) {
           // Only redistribute if NOT scrolling
           if (!isScrollingRef.current) {
             setColumns(distributePhotosToColumns(photosRef.current));
@@ -491,7 +493,14 @@ const PhotoGallery: React.FC = () => {
                 <div
                   key={photo.blobName || `photo-${photoIndex}`}
                   className="photo-item"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => handlePhotoClick(photo)}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return;
+                    e.preventDefault();
+                    handlePhotoClick(photo);
+                  }}
                 >
                   <img
                     src={largest}

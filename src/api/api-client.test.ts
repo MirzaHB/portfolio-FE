@@ -34,3 +34,11 @@ test('never repeats a write', async () => {
   await expect(apiClient.post('/projects', {}, { adapter })).rejects.toThrow('Network Error');
   expect(calls).toBe(1);
 });
+
+test('explains a refused admin action', async () => {
+  const adapter = async (config: InternalAxiosRequestConfig) => {
+    throw new AxiosError('Request failed', 'ERR_BAD_REQUEST', config, undefined,
+      { data: '', status: 403, statusText: 'Forbidden', headers: {}, config });
+  };
+  await expect(apiClient.delete('/blogs/x', { adapter })).rejects.toThrow(/admin privileges required/i);
+});

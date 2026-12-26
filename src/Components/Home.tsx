@@ -107,7 +107,7 @@ const Home: React.FC = () => {
   return (
     <div className="home page">
       <header className="intro">
-        <img src="/MEpfp.jpg" alt="Hassan Baig" className="intro-photo" />
+        <img src="/MEpfp.webp" alt="Hassan Baig" className="intro-photo" />
         <div className="intro-text">
           <h1 className="intro-statement">
             I'm Hassan. I build software, take{' '}

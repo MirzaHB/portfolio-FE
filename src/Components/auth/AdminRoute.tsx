@@ -9,7 +9,7 @@ interface AdminRouteProps {
 }
 
 const AdminRoute: React.FC<AdminRouteProps> = ({ children, fallback }) => {
-  const { isAuthenticated, hasCrudRole, isLoadingUserInfo } = useAuth();
+  const { isAuthenticated, hasCrudRole, isLoadingUserInfo, userInfoFailed, refreshUserInfo } = useAuth();
 
   if (!isAuthenticated) {
     return (
@@ -34,6 +34,18 @@ const AdminRoute: React.FC<AdminRouteProps> = ({ children, fallback }) => {
       <div className="protected-route-message">
         <div className="access-card">
           <MahoragaLoader label="Loading…" size="compact" />
+        </div>
+      </div>
+    );
+  }
+
+  if (userInfoFailed) {
+    return (
+      <div className="protected-route-message">
+        <div className="access-card">
+          <h2>Couldn't check your account</h2>
+          <p>The server didn't answer. If this keeps happening, sign out and back in.</p>
+          <button type="button" className="retry-btn" onClick={refreshUserInfo}>Try again</button>
         </div>
       </div>
     );

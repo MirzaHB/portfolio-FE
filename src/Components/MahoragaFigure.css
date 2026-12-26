@@ -23,14 +23,6 @@
   mask-composite: intersect;
 }
 
-/* Animation by default, still frame only under reduced motion. */
-.mahoraga .mahoraga-still { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .mahoraga .mahoraga-anim { display: none; }
-  .mahoraga .mahoraga-still { display: block; }
-}
-
 /* He is pale line art, so on the light page a small darkening keeps him crisp. */
 html:not(.dark-theme) .mahoraga img {
   filter: brightness(0.88) contrast(1.05);

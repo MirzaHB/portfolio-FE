@@ -16,7 +16,7 @@ import { BlogPost, getBlogs, sortBlogsByDate } from '../../api/blog-api';
 import { useAuth } from '../../auth/useAuth';
 import { prepareImage } from '../../utils/prepareImage';
 import MahoragaLoader from '../MahoragaLoader';
-import Markdown from '../common/Markdown';
+import RichEditor from '../editor/RichEditor';
 import './ProjectEditor.css';
 
 interface FormState {
@@ -103,7 +103,6 @@ const ProjectEditor: React.FC = () => {
   const [message, setMessage] = useState<{ kind: 'error' | 'ok'; text: string } | null>(
     () => (location.state as { message?: { kind: 'error' | 'ok'; text: string } } | null)?.message ?? null
   );
-  const [showPreview, setShowPreview] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
   // Read through a ref so a new getAccessToken identity never re-runs the
@@ -464,28 +463,15 @@ const ProjectEditor: React.FC = () => {
         </section>
 
         <section className="editor-section">
-          <div className="section-heading-row">
-            <h2>Write-up</h2>
-            <button type="button" className="link-btn" onClick={() => setShowPreview(p => !p)}>
-              {showPreview ? 'Edit' : 'Preview'}
-            </button>
+          <h2>Write-up</h2>
+          <div className="writeup-editor" inert={disabled}>
+            <RichEditor
+              label="Write-up"
+              placeholder="What it is, why you built it, how it works… Press / for blocks"
+              initialMarkdown={form.body}
+              onChange={body => set('body', body)}
+            />
           </div>
-          {showPreview ? (
-            <div className="writeup-preview markdown-body">
-              {form.body.trim() ? <Markdown>{form.body}</Markdown> : <p className="section-hint">Nothing written yet.</p>}
-            </div>
-          ) : (
-            <label className="field">
-              <span className="visually-hidden">Write-up</span>
-              <textarea
-                className="writeup-input"
-                value={form.body}
-                onChange={e => set('body', e.target.value)}
-                rows={16}
-                placeholder="What it is, why you built it, how it works, what you'd do differently… Markdown works here."
-              />
-            </label>
-          )}
         </section>
 
         <section className="editor-section">

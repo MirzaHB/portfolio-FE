@@ -15,7 +15,8 @@ const ClickPush = () => {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = (event.target as Element | null)?.closest?.<HTMLElement>(SELECTOR);
-      if (!target) return;
+      // Writing tools are clicked constantly, so they opt out.
+      if (!target || target.closest('[data-no-push]')) return;
 
       // Keyboard activation reports no pointer position (detail is 0), so
       // start from the top of the element instead.

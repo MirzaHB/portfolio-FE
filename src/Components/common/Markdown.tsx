@@ -22,9 +22,9 @@ const components: Components = {
   },
   pre: ({ children }) => <pre className="markdown-pre">{children}</pre>,
   blockquote: ({ children }) => <blockquote className="markdown-blockquote">{children}</blockquote>,
-  ul: ({ children }) => <ul className="markdown-ul">{children}</ul>,
+  ul: ({ children, className }) => <ul className={`markdown-ul ${className ?? ''}`.trim()}>{children}</ul>,
   ol: ({ children }) => <ol className="markdown-ol">{children}</ol>,
-  li: ({ children }) => <li className="markdown-li">{children}</li>,
+  li: ({ children, className }) => <li className={`markdown-li ${className ?? ''}`.trim()}>{children}</li>,
   a: ({ children, href }) => {
     const safe = !href || /^(https?:|mailto:|#|\/)/.test(href);
     return (

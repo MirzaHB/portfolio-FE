@@ -242,7 +242,7 @@ const PhotoModal: React.FC<PhotoModalProps> = ({ photo, isOpen, onClose, onDelet
   return (
     <div className="photo-modal-backdrop" onClick={handleBackdropClick}>
       <div className="photo-modal">
-        <button className="photo-modal-close" onClick={onClose}>
+        <button className="photo-modal-close" onClick={onClose} aria-label="Close photo">
           ×
         </button>
 

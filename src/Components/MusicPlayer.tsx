@@ -166,6 +166,9 @@ const MusicPlayer: React.FC = () => {
 
   const handleAudioEnd = () => {
     nextTrack();
+    // The browser reports a pause just before the end, so by now isPlaying is
+    // false; without this the next track would load but stay silent.
+    wasPlayingRef.current = true;
   };
 
   if (tracks.length === 0) {

@@ -167,11 +167,6 @@ export const calculateReadTime = (content: string): string => {
   return `${minutes} min read`;
 };
 
-// Convenience function for the blog editor
-export const uploadBlog = async (blogData: CreateBlogRequest, accessToken: string): Promise<CreateBlogResponse> => {
-  return createBlog(blogData, accessToken);
-};
-
 // Update blog content (the actual markdown file)
 export const updateBlogContent = async (id: string, content: string, accessToken: string): Promise<{ message: string }> => {
   const formData = new FormData();
@@ -204,21 +199,6 @@ export const uploadBlogPhoto = async (id: string, photoNumber: number, photo: Fi
   const response = await apiClient.put<{ message: string }>(`/blogs/${id}/photos/${photoNumber}`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
-      'Authorization': `Bearer ${accessToken}`,
-    },
-  });
-
-  return response.data;
-};
-
-// Delete a specific blog photo
-export const deleteBlogPhoto = async (id: string, photoNumber: number, accessToken: string): Promise<{ message: string }> => {
-  if (photoNumber < 1 || photoNumber > 3) {
-    throw new Error('Photo number must be 1, 2, or 3');
-  }
-
-  const response = await apiClient.delete<{ message: string }>(`/blogs/${id}/photos/${photoNumber}`, {
-    headers: {
       'Authorization': `Bearer ${accessToken}`,
     },
   });

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   getBlogs,
@@ -82,7 +82,10 @@ const Blog: React.FC = () => {
   }, []);
 
   // Jump back to the top when the filter changes so you don't land mid-page
+  const shownTag = useRef(activeTag);
   useEffect(() => {
+    if (shownTag.current === activeTag) return;
+    shownTag.current = activeTag;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeTag]);
 

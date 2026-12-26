@@ -46,13 +46,9 @@ apiClient.interceptors.response.use(
   async (error) => {
     console.error('API Error:', error.response?.data || error.message);
 
-    // Handle 403 Forbidden responses from OID-based authorization
+    // The API answers 403 without a body, only ever for admin-only actions
     if (error.response?.status === 403) {
-      const errorText = await error.response.text?.() || error.response.data;
-      if (errorText === "Admin access required") {
-        console.error('Admin privileges required for this action');
-        error.message = "Admin privileges required for this action";
-      }
+      error.message = 'Admin privileges required for this action';
     }
 
     return Promise.reject(error);

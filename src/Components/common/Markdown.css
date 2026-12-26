@@ -108,6 +108,27 @@
   font-weight: 400;
 }
 
+/* To-do lists: the checkbox sits where the bullet would be. */
+.task-list-item {
+  position: relative;
+  list-style: none;
+}
+
+.task-list-item input[type='checkbox'] {
+  width: 1.05rem;
+  height: 1.05rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.task-list-item > input[type='checkbox'] {
+  position: absolute;
+  left: -1.75rem;
+  top: 0.45em;
+}
+
 .markdown-link {
   min-height: 0;
   min-width: 0;
